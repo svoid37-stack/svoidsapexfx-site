@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>svoidsapexfx — Apex Legends overlays &amp; stream FX</title>
-<meta name="description" content="Live Apex Legends rank overlays and event-triggered stream effects for OBS. Built for streamers. No injection, no game memory, no ban risk.">
+<title>G1itchOverlays — rank overlays &amp; stream FX for OBS</title>
+<meta name="description" content="Live rank overlays and event-triggered stream effects for OBS — Apex Legends and Marvel Rivals. Built for streamers. No injection, no game memory, no ban risk.">
 
 <!-- Open Graph / social preview -->
-<meta property="og:title" content="svoidsapexfx — Apex Legends overlays &amp; stream FX">
-<meta property="og:description" content="Live Apex Legends rank overlays and event-triggered stream effects for OBS.">
+<meta property="og:title" content="G1itchOverlays — rank overlays &amp; stream FX for OBS">
+<meta property="og:description" content="Live rank overlays and event-triggered stream effects for OBS. Apex Legends and Marvel Rivals.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://svoidsapexfx.com/">
+<meta property="og:url" content="https://g1itchoverlays.com/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,10 +18,10 @@
 
 <style>
 /* =================================================================
-   svoidsapexfx.com
+   G1itchOverlays — g1itchoverlays.com
    Single-page site. No build step, no dependencies beyond the fonts.
-   The palette and panel shapes deliberately match the rank overlay
-   itself, so the site and the product look like one thing.
+   The palette and panel shapes deliberately match the rank overlays
+   themselves, so the site and the products look like one thing.
    ================================================================= */
 
 :root {
@@ -561,6 +561,22 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
   align-items: start;
 }
 .product h3 { font-size: 32px; }
+/* One product per game, stacked. The rule only lands between them, never
+   above the first, so the section head keeps its own spacing. */
+.product + .product {
+  margin-top: 46px;
+  padding-top: 46px;
+  border-top: 1px solid var(--line-soft);
+}
+/* which game this one is for — sits above the product name */
+.game-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 7px;
+}
 .status {
   display: inline-block;
   font-size: 11px;
@@ -1076,7 +1092,7 @@ footer a { color: var(--text-3); }
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">svoids<span>apex</span>fx</a>
+    <a class="brand" href="#top">G1itch<span>Overlays</span></a>
     <nav>
       <a href="#overlays">Overlays</a>
       <a href="#custom">Custom</a>
@@ -1084,7 +1100,7 @@ footer a { color: var(--text-3); }
       <a href="#safe">Ban risk</a>
       <a href="#faq">FAQ</a>
       <a href="#streamers">Streamer code</a>
-      <a href="mailto:svoid37@svoidsapexfx.com?subject=Bug%20report%20%E2%80%94%20Apex%20Rank%20Overlay">Report a bug</a>
+      <a href="mailto:support@g1itchoverlays.com?subject=Bug%20report%20%E2%80%94%20rank%20overlay">Report a bug</a>
     </nav>
   </div>
 </header>
@@ -1094,14 +1110,14 @@ footer a { color: var(--text-3); }
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">Apex Legends · OBS</div>
+        <div class="eyebrow">Apex Legends · Marvel Rivals · OBS</div>
         <h1>Overlays that <em>react</em> to your game</h1>
         <p class="lede">
-          Live rank and RP on your stream, re-themed to your tier as you climb.
+          Live rank and score on your stream, re-themed to your tier as you climb.
           Set up in two minutes, drop it into OBS, forget it exists.
         </p>
         <div class="btn-row">
-          <a class="btn primary" href="#overlays">See the rank overlay</a>
+          <a class="btn primary" href="#overlays">See the rank overlays</a>
           <a class="btn ghost" href="#next">What's coming</a>
         </div>
         <p class="under">
@@ -1156,12 +1172,17 @@ footer a { color: var(--text-3); }
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Available now</div>
-      <h2>The rank overlay</h2>
-      <p>The one running in the corner of this page. It reads your live rank from the Apex Legends Status API and puts it on your stream.</p>
+      <h2>The rank overlays</h2>
+      <p>
+        Same overlay, built once per game. Each one reads your live rank from that
+        game's stats API and puts it on your stream — the Apex build is the one
+        running in the corner of this page.
+      </p>
     </div>
 
     <div class="product">
       <div>
+        <div class="game-tag">Apex Legends</div>
         <h3>Apex Rank Overlay <span class="status live">Out now</span></h3>
         <ul class="feats">
           <li><b>No watermark.</b> Most overlays put the seller's name or URL on your
@@ -1184,6 +1205,44 @@ footer a { color: var(--text-3); }
         <p class="fine">
           Instant download. Use it on as many of your own machines as you like,
           on every stream and video you make.
+        </p>
+      </aside>
+    </div>
+
+    <div class="product">
+      <div>
+        <div class="game-tag">Marvel Rivals</div>
+        <h3>Rivals Rank Overlay <span class="status soon">Coming soon</span></h3>
+        <ul class="feats">
+          <li><b>No watermark.</b> Same rule as the Apex build: nothing on your stream
+              but your rank. No seller's name, no URL, no logo of mine.</li>
+          <li><b>Live tier, division and rank score</b>, refreshed once a minute.</li>
+          <li><b>Exact RS to your next division</b> — no mental arithmetic mid-stream.</li>
+          <li><b>Session +/- RS chip</b>, so viewers can see how the night is going.</li>
+          <li><b>Re-themes to your tier.</b> Frame, glow, bar and highlights shift from
+              bronze through celestial, eternity and one above all.</li>
+          <li><b>Knows the Rivals ladder.</b> Three divisions a tier at 100 RS each, and
+              it switches to the top-500 chase once divisions run out.</li>
+          <li><b>Two-minute setup guide built in.</b> It tests your details, then builds
+              you a ready-made file to point OBS at.</li>
+          <li><b>Transparent background.</b> No green screen, no chroma key.</li>
+          <li><b>One account, every platform.</b> Rivals has no platform to pick — your
+              name or player UID is all it needs.</li>
+        </ul>
+      </div>
+
+      <aside class="panel buy">
+        <div class="price">$7.99<small>one-time · yours forever</small></div>
+        <!-- TODO: when the Rivals Stripe payment link exists, turn this back into
+             <a class="btn primary" href="STRIPE_LINK" id="buyRivalsBtn">Get the overlay</a>
+             and set the status badge above to "status live" / "Out now".
+             Deliberately not pointed at the Apex link — that would check the
+             buyer out against the wrong product. -->
+        <span class="btn ghost" id="buyRivalsBtn" data-todo="stripe-link-pending" aria-disabled="true" style="opacity:.6;cursor:not-allowed;">Coming soon</span>
+        <p class="fine">
+          Not on sale yet. Want to know when it lands?
+          <a href="mailto:support@g1itchoverlays.com?subject=Rivals%20overlay%20%E2%80%94%20let%20me%20know">Email me</a>
+          and I'll tell you the day it's out.
         </p>
       </aside>
     </div>
@@ -1312,7 +1371,7 @@ footer a { color: var(--text-3); }
     </div>
 
     <div class="btn-row" style="margin-top:14px">
-      <a class="btn ghost" href="mailto:svoid37@svoidsapexfx.com?subject=Custom%20overlay%20quote&amp;body=Channel%20link%3A%0AWhat%20I%20already%20have%20%28frame%2C%20icons%2C%20logo%2C%20colours%29%3A%0AWhat%20I%27m%20after%3A%0AWhen%20I%20need%20it%3A%0A">Ask about a bigger job</a>
+      <a class="btn ghost" href="mailto:support@g1itchoverlays.com?subject=Custom%20overlay%20quote&amp;body=Channel%20link%3A%0AWhat%20I%20already%20have%20%28frame%2C%20icons%2C%20logo%2C%20colours%29%3A%0AWhat%20I%27m%20after%3A%0AWhen%20I%20need%20it%3A%0A">Ask about a bigger job</a>
     </div>
 
     <p class="fineprint">
@@ -1391,14 +1450,15 @@ footer a { color: var(--text-3); }
         <h3>Nothing touches the game</h3>
         <p>
           No memory reading, no injection, no modified files, no automation of any
-          input. Apex runs exactly as it ships.
+          input. The game runs exactly as it ships.
         </p>
       </div>
       <div class="panel">
         <h3>Stats come from a public API</h3>
         <p>
-          The rank overlay asks Apex Legends Status — a long-running community stats
-          service — for your public profile. Same data anyone can look up on their site.
+          Each overlay asks that game's community stats service — Apex Legends Status
+          for Apex, Marvel Rivals API for Rivals — for your public profile. Same data
+          anyone can look up on their site.
         </p>
       </div>
       <div class="panel">
@@ -1432,7 +1492,7 @@ footer a { color: var(--text-3); }
         <summary>What do I actually get?</summary>
         <p>
           A single HTML file. You open it once in your browser, it walks you through
-          getting a free API key and entering your name, then it builds you a
+          getting an API key and entering your name, then it builds you a
           personalised copy. You add that copy to OBS as a browser source. That's it —
           no installer, nothing running in the background.
         </p>
@@ -1454,8 +1514,9 @@ footer a { color: var(--text-3); }
       <details>
         <summary>Console?</summary>
         <p>
-          Yes. Pick PlayStation or Xbox during setup. You still run OBS on a PC; the
-          overlay just looks up your console account.
+          Yes. For Apex, pick PlayStation or Xbox during setup. Marvel Rivals is one
+          account across every platform, so there's nothing to pick. Either way you
+          still run OBS on a PC; the overlay just looks up your account.
         </p>
       </details>
       <details>
@@ -1471,10 +1532,10 @@ footer a { color: var(--text-3); }
         </p>
       </details>
       <details>
-        <summary>What if a new season changes the RP thresholds?</summary>
+        <summary>What if a new season changes the rank thresholds?</summary>
         <p>
           There's a plain table of tier costs near the bottom of the file you can edit
-          in Notepad — and updates go out when Respawn changes them.
+          in Notepad — and updates go out when Respawn or NetEase change them.
         </p>
       </details>
       <details>
@@ -1501,7 +1562,7 @@ footer a { color: var(--text-3); }
       <h2>Codes for streamers</h2>
       <p>
         Codes aren't handed out on request — they go to sponsored partners. If you
-        stream Apex and want to work together, here's how it runs.
+        stream Apex or Rivals and want to work together, here's how it runs.
       </p>
     </div>
 
@@ -1525,7 +1586,7 @@ footer a { color: var(--text-3); }
           <li><b>30% of every sale</b> made with that code, paid out to you.</li>
         </ul>
         <p style="margin-top:14px">
-          <a class="btn primary" href="mailto:svoid37@svoidsapexfx.com?subject=Partner%20application&amp;body=Channel%20link%3A%0APlatform%20%28Twitch%20%2F%20YouTube%20%2F%20Kick%29%3A%0ARoughly%20how%20many%20people%20watch%3A%0AIn-game%20name%20and%20platform%3A%0AAnything%20else%20I%20should%20know%3A%0A">Apply to partner</a>
+          <a class="btn primary" href="mailto:support@g1itchoverlays.com?subject=Partner%20application&amp;body=Channel%20link%3A%0APlatform%20%28Twitch%20%2F%20YouTube%20%2F%20Kick%29%3A%0AWhich%20game%28s%29%20you%20stream%3A%0ARoughly%20how%20many%20people%20watch%3A%0AIn-game%20name%3A%0AAnything%20else%20I%20should%20know%3A%0A">Apply to partner</a>
         </p>
       </div>
 
@@ -1536,7 +1597,7 @@ footer a { color: var(--text-3); }
           error in the corner, that exact text saves us both a round trip.
         </p>
         <p style="margin-top:14px">
-          <a class="btn ghost" href="mailto:svoid37@svoidsapexfx.com?subject=Bug%20report%20%E2%80%94%20Apex%20Rank%20Overlay&amp;body=What%20happened%3A%0AWhat%20I%20expected%3A%0AError%20text%20in%20the%20corner%2C%20if%20any%3A%0APlatform%20%28PC%20%2F%20PS%20%2F%20Xbox%29%3A%0A">Report a bug</a>
+          <a class="btn ghost" href="mailto:support@g1itchoverlays.com?subject=Bug%20report%20%E2%80%94%20rank%20overlay&amp;body=Which%20overlay%20%28Apex%20%2F%20Rivals%29%3A%0AWhat%20happened%3A%0AWhat%20I%20expected%3A%0AError%20text%20in%20the%20corner%2C%20if%20any%3A%0APlatform%20%28PC%20%2F%20PS%20%2F%20Xbox%29%3A%0A">Report a bug</a>
         </p>
       </div>
     </div>
@@ -1563,24 +1624,26 @@ footer a { color: var(--text-3); }
       Most of the roadmap above came from streamers asking for something.
       Tell me what you want to see fire on your stream.
     </p>
-    <a class="mail" href="mailto:svoid37@svoidsapexfx.com">svoid37@svoidsapexfx.com</a>
+    <a class="mail" href="mailto:support@g1itchoverlays.com">support@g1itchoverlays.com</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p>
-      &copy; <span id="yr">2026</span> svoidsapexfx. All rights reserved.
+      &copy; <span id="yr">2026</span> G1itchOverlays. All rights reserved.
       &nbsp;·&nbsp; <a href="/privacy.html">Privacy policy</a>
       &nbsp;·&nbsp; <a href="/terms.html">Terms of service</a>
       <br>
-      Apex Legends is a trademark of Electronic Arts Inc. This site and its products
-      are not affiliated with, endorsed by, or sponsored by Electronic Arts or Respawn
-      Entertainment. Rank data is provided by
-      <a href="https://apexlegendsstatus.com" target="_blank" rel="noopener">Apex Legends Status</a>,
-      an independent community project.
+      Apex Legends is a trademark of Electronic Arts Inc. Marvel Rivals is a trademark
+      of NetEase, Inc. This site and its products are not affiliated with, endorsed by,
+      or sponsored by Electronic Arts, Respawn Entertainment, NetEase or Marvel. Rank
+      data is provided by
+      <a href="https://apexlegendsstatus.com" target="_blank" rel="noopener">Apex Legends Status</a>
+      and <a href="https://marvelrivalsapi.com" target="_blank" rel="noopener">Marvel Rivals API</a>,
+      independent community projects.
     </p>
-    <a class="brand" href="#top">svoids<span>apex</span>fx</a>
+    <a class="brand" href="#top">G1itch<span>Overlays</span></a>
   </div>
 </footer>
 
