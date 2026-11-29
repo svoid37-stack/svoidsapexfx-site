@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Saira+Condensed:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Saira+Condensed:wght@400;500;600;700&family=Press+Start+2P&family=Bangers&family=Cinzel:wght@700&display=swap" rel="stylesheet">
 
 <style>
 /* =================================================================
@@ -1877,6 +1877,193 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
 .fire .cx-bar { height: 10px; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); background: rgba(0,0,0,.7); }
 .fire .cx-fill { background: linear-gradient(90deg, #b3160f, #ff7a1a 55%, #ffd23d 90%, #fff3b0); box-shadow: 0 0 14px rgba(255,122,26,.95); }
 
+/* Sakura: ink-dark panel, a blossoming branch, petals drifting down. */
+.cx-shell.sakura { --c: #ff9ec4; --c2: #ffd6e6; --c-rgb: 255 158 196; --c-soft: #e9b8cc; }
+.sakura .cx-frame { border-radius: 18px; background: linear-gradient(120deg, #ffd6e6, #ff9ec4 50%, #c2577f); box-shadow: 0 0 18px rgba(255,158,196,.45); }
+.sakura .cx-frame::before {
+  content: ''; position: absolute; inset: 2px; border-radius: 16px;
+  background:
+    radial-gradient(70% 100% at 100% 0%, rgba(255,158,196,.28), transparent 65%),
+    linear-gradient(150deg, rgba(38,18,32,.96), rgba(20,12,22,.96));
+}
+.sk-branch { position: absolute; right: -8px; top: -16px; width: 210px; height: 94px; overflow: visible; pointer-events: none; }
+.sk-petals { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; pointer-events: none; }
+.sk-petals i {
+  position: absolute; top: -10px; width: 9px; height: 7px; background: #ffc2da; border-radius: 80% 0 80% 0; opacity: .9;
+  animation: skFall 6s linear infinite;
+}
+.sk-petals i:nth-child(1) { left: 22%; }
+.sk-petals i:nth-child(2) { left: 41%; animation-duration: 8s; animation-delay: -2s; width: 7px; height: 5px; }
+.sk-petals i:nth-child(3) { left: 58%; animation-duration: 7s; animation-delay: -4.5s; }
+.sk-petals i:nth-child(4) { left: 74%; animation-duration: 9s; animation-delay: -1s; width: 7px; height: 5px; }
+.sk-petals i:nth-child(5) { left: 88%; animation-duration: 6.5s; animation-delay: -3s; }
+.sk-petals i:nth-child(6) { left: 96%; animation-duration: 8.5s; animation-delay: -6s; }
+@keyframes skFall {
+  0% { transform: translate(0, 0) rotate(0); }
+  50% { transform: translate(-34px, 82px) rotate(160deg); }
+  100% { transform: translate(-52px, 170px) rotate(330deg); }
+}
+.sakura .cx-rank { color: #fff4f8; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 18px rgba(255,158,196,.7); }
+.sakura .cx-bar { height: 8px; border-radius: 5px; border: 1px solid rgba(255,158,196,.4); }
+.sakura .cx-fill { border-radius: 5px; background: linear-gradient(90deg, #c2577f, #ff9ec4 70%, #fff); box-shadow: 0 0 10px rgba(255,158,196,.9); }
+
+/* Comic Pop: thick ink outlines, halftone dots, a shouting burst. */
+.cx-shell.comic { --c: #ffe600; --c2: #ffe600; --c-rgb: 255 230 0; --c-soft: #dbe6ff; }
+.comic .cx-frame {
+  transform: rotate(-1.2deg);
+  border: 4px solid #000;
+  background:
+    radial-gradient(circle at 4px 4px, rgba(255,255,255,.28) 0 2.4px, transparent 2.6px) 0 0 / 11px 11px,
+    linear-gradient(135deg, #2a6bff, #1b3fd6);
+  box-shadow: 8px 8px 0 #000;
+}
+.comic .cx-frame::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.28));
+}
+.comic .cx-badge::before { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: #ffe600; border: 4px solid #000; }
+.comic .cx-info { text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
+.comic .cx-player { color: #fff; }
+.comic .cx-dot { background: #ff3b5c; box-shadow: none; border: 1px solid #000; }
+.comic .cx-rank {
+  font-family: 'Bangers', var(--display); font-weight: 400; font-size: 44px; letter-spacing: 2px; color: #ffe600;
+  text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 5px 5px 0 #000;
+}
+.comic .cx-rank .d { font-size: 36px; color: #fff; }
+.comic .cx-rp .cdelta { background: #ff3b5c; border: 2px solid #000; border-radius: 0; text-shadow: none; }
+.comic .cx-rp .n b { color: #ffe600; }
+.comic .cx-bar { height: 14px; margin-top: 7px; background: #fff; border: 3px solid #000; }
+.comic .cx-fill { background: repeating-linear-gradient(115deg, #ff3b5c 0 8px, #ff6b85 8px 16px); border-right: 3px solid #000; }
+.cm-burst {
+  position: absolute; z-index: 3; right: -14px; top: -20px; width: 74px; height: 74px;
+  display: grid; place-items: center;
+  font-family: 'Bangers', var(--display); font-size: 25px; letter-spacing: 1px; color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  background: #ff3b5c;
+  clip-path: polygon(50% 0, 61% 18%, 79% 7%, 80% 28%, 100% 30%, 87% 46%, 100% 62%, 80% 67%, 82% 88%, 63% 80%, 50% 100%, 38% 80%, 18% 90%, 21% 68%, 0 62%, 14% 46%, 0 30%, 21% 28%, 20% 7%, 39% 18%);
+  filter: drop-shadow(3px 3px 0 #000);
+  transform: rotate(12deg);
+  animation: cmPop 2.4s ease-in-out infinite;
+}
+@keyframes cmPop { 0%, 100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(6deg) scale(1.1); } }
+
+/* Hologram: iridescent foil that shifts colour, chrome lettering. */
+.cx-shell.holo { --c: #9ff3ff; --c2: #ffb8f0; --c-rgb: 159 243 255; --c-soft: #cfd8ff; }
+.holo .cx-frame {
+  border-radius: 16px;
+  background: linear-gradient(115deg, #7af7ff, #b28dff, #ff9de2, #ffe58a, #8dffc5, #7af7ff, #b28dff) 0 0 / 300% 100%;
+  animation: hoShift 7s linear infinite;
+  box-shadow: 0 0 18px rgba(178,141,255,.45), 0 0 30px rgba(122,247,255,.2);
+}
+@keyframes hoShift { to { background-position: 150% 0; } }
+.holo .cx-frame::before {
+  content: ''; position: absolute; inset: 2px; border-radius: 14px;
+  background:
+    linear-gradient(115deg, rgba(122,247,255,.16), rgba(255,157,226,.14) 45%, rgba(255,229,138,.1) 70%, rgba(141,255,197,.14)),
+    linear-gradient(150deg, rgba(16,18,34,.95), rgba(10,10,22,.95));
+}
+.ho-sheen { position: absolute; inset: 2px; border-radius: 14px; overflow: hidden; pointer-events: none; }
+.ho-sheen::before {
+  content: ''; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), rgba(159,243,255,.18), transparent);
+  transform: skewX(-22deg);
+  animation: hoSweep 4.6s ease-in-out infinite;
+}
+@keyframes hoSweep { 0%, 30% { left: -40%; } 80%, 100% { left: 120%; } }
+.holo .cx-rank span:first-child, .holo .cx-rank .d {
+  background: linear-gradient(100deg, #ffffff, #9ff3ff 30%, #ffb8f0 55%, #ffe58a 80%, #ffffff) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: hoShift 5s linear infinite;
+}
+.holo .cx-rank { text-shadow: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.9)) drop-shadow(0 0 10px rgba(178,141,255,.6)); }
+.holo .cx-bar { height: 9px; border-radius: 5px; border: 1px solid rgba(255,255,255,.3); }
+.holo .cx-fill { border-radius: 5px; background: linear-gradient(90deg, #7af7ff, #b28dff, #ff9de2, #ffe58a) 0 0 / 200% 100%; animation: hoShift 4s linear infinite; box-shadow: 0 0 12px rgba(178,141,255,.8); }
+
+/* Toxic: slime oozing off the top edge, hazard tape, rising bubbles. */
+.cx-shell.toxic { --c: #9dff2e; --c2: #d4ff7a; --c-rgb: 157 255 46; --c-soft: #b9d98a; }
+.toxic .cx-frame { background: linear-gradient(150deg, #9dff2e, #4fae0c); box-shadow: 0 0 18px rgba(157,255,46,.4); }
+.toxic .cx-frame::before {
+  content: ''; position: absolute; inset: 2px;
+  background:
+    radial-gradient(80% 90% at 50% 110%, rgba(157,255,46,.2), transparent 70%),
+    linear-gradient(160deg, #141a0e, #0a0d07);
+}
+.toxic .cx-frame::after {
+  content: ''; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 9px;
+  background: repeating-linear-gradient(135deg, #f5d21a 0 7px, #111 7px 14px);
+}
+.tx-goo { position: absolute; left: 0; top: 0; width: 452px; height: 70px; overflow: visible; pointer-events: none; filter: drop-shadow(0 2px 5px rgba(0,0,0,.6)); }
+.tx-drop { animation: txDrop 3.2s ease-in infinite; }
+@keyframes txDrop { 0%, 40% { transform: translateY(0); opacity: 0; } 46% { opacity: 1; } 100% { transform: translateY(96px); opacity: 0; } }
+.tx-bub { position: absolute; inset: 2px; overflow: hidden; pointer-events: none; }
+.tx-bub i { position: absolute; bottom: -12px; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(157,255,46,.7); animation: txRise 4s ease-in infinite; }
+.tx-bub i:nth-child(1) { left: 30%; }
+.tx-bub i:nth-child(2) { left: 52%; width: 6px; height: 6px; animation-delay: -1.5s; animation-duration: 5s; }
+.tx-bub i:nth-child(3) { left: 71%; animation-delay: -2.6s; }
+.tx-bub i:nth-child(4) { left: 90%; width: 5px; height: 5px; animation-delay: -.8s; animation-duration: 4.6s; }
+@keyframes txRise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(8px, -150px); opacity: 0; } }
+.toxic .cx-inner { padding-left: 24px; }
+.toxic .cx-rank { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 16px rgba(157,255,46,.6); }
+.toxic .cx-bar { height: 10px; border: 1px solid rgba(157,255,46,.45); }
+.toxic .cx-fill { background: repeating-linear-gradient(115deg, #9dff2e 0 9px, #6fd410 9px 18px); box-shadow: 0 0 12px rgba(157,255,46,.85); }
+
+/* Royal: black marble, gold leaf, a crown. */
+.cx-shell.royal { --c: #e8c26a; --c2: #f5d98a; --c-rgb: 232 194 106; --c-soft: #c9b98f; }
+.royal .cx-frame { filter: drop-shadow(0 0 10px rgba(232,194,106,.3)); }
+.ry-art { position: absolute; inset: 0; width: 452px; height: 148px; overflow: visible; }
+.ry-shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ry-shine::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -30%; width: 22%;
+  background: linear-gradient(100deg, transparent, rgba(255,241,194,.2), transparent);
+  transform: skewX(-20deg);
+  animation: hoSweep 6s ease-in-out infinite;
+}
+.royal .cx-player { color: #c9b98f; letter-spacing: 3.2px; }
+.royal .cx-dot { border-radius: 0; transform: rotate(45deg); }
+.royal .cx-rank {
+  font-family: 'Cinzel', serif; font-weight: 700; font-size: 31px; letter-spacing: 2px; line-height: 1.15;
+  background: linear-gradient(180deg, #fff1c2, #e8c26a 45%, #9a7428 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.9));
+}
+.royal .cx-rank .d { font-size: 25px; color: transparent; }
+.royal .cx-bar { height: 7px; margin-top: 11px; background: rgba(0,0,0,.7); border: 1px solid rgba(232,194,106,.5); }
+.royal .cx-fill { background: linear-gradient(90deg, #9a7428, #e8c26a 60%, #fff1c2); box-shadow: 0 0 10px rgba(232,194,106,.8); }
+
+/* Clear: minimal frosted glass. Nothing shouts. */
+.cx-shell.glass { --c: #ffffff; --c2: #ffffff; --c-rgb: 255 255 255; --c-soft: rgba(255,255,255,.62); }
+.glass .cx-frame {
+  border-radius: 22px;
+  background: linear-gradient(140deg, rgba(255,255,255,.2), rgba(255,255,255,.07));
+  border: 1px solid rgba(255,255,255,.38);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.glass .cx-rank { font-weight: 500; letter-spacing: 2px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.glass .cx-rank .d { opacity: .7; }
+.glass .cx-info { text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.glass .cx-dot { box-shadow: none; }
+.glass .cx-bar { height: 4px; margin-top: 13px; border-radius: 2px; background: rgba(255,255,255,.18); }
+.glass .cx-fill { border-radius: 2px; background: #fff; }
+
+.compare-label.rose { color: #ffb3d1; }   .compare-label.rose b { color: #ffe3ee; }
+.compare-label.pop { color: #9db8ff; }    .compare-label.pop b { color: #ffe600; }
+.compare-label.foil { color: #b9c6ff; }   .compare-label.foil b { color: #e6f9ff; }
+.compare-label.slime { color: #b8e87a; }  .compare-label.slime b { color: #e4ffc2; }
+.compare-label.crown { color: #d9c189; }  .compare-label.crown b { color: #fff1c2; }
+.compare-cell.custom.rose  { border-color: #6b2f48; background: linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)), repeating-linear-gradient(115deg, #26161f 0 12px, #1e1118 12px 24px); }
+.compare-cell.custom.pop   { border-color: #2f3f8a; background: linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)), repeating-linear-gradient(115deg, #171c30 0 12px, #121626 12px 24px); }
+.compare-cell.custom.foil  { border-color: #4a4f8a; background: linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)), repeating-linear-gradient(115deg, #1a1b2e 0 12px, #141524 12px 24px); }
+.compare-cell.custom.slime { border-color: #3f6b1a; background: linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)), repeating-linear-gradient(115deg, #1a2314 0 12px, #141b10 12px 24px); }
+.compare-cell.custom.crown { border-color: #6b5a2a; background: linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)), repeating-linear-gradient(115deg, #221e14 0 12px, #1a1710 12px 24px); }
+.compare-cell.custom.clear {
+  border-color: #3a4450;
+  background:
+    radial-gradient(40% 70% at 22% 30%, rgba(90,169,255,.5), transparent 70%),
+    radial-gradient(40% 80% at 78% 75%, rgba(255,122,89,.42), transparent 70%),
+    linear-gradient(140deg, #1c2733, #10151c);
+}
+
 .compare-label.gold { color: #ffd98a; }  .compare-label.gold b { color: #fff0c9; }
 .compare-label.lilac { color: #d2bcff; } .compare-label.lilac b { color: #f1e8ff; }
 .compare-label.ember { color: #ffab7a; } .compare-label.ember b { color: #ffe0cc; }
@@ -2764,11 +2951,196 @@ footer a { color: var(--text-3); }
           </div>
         </div>
       </div>
+      <div class="compare-cell custom rose">
+        <span class="compare-label rose">Concept &mdash; <b>Sakura</b></span>
+        <div class="cx-scale" id="skScale">
+          <div class="cx-shell sakura" id="skShell">
+            <div class="cx-frame">
+              <svg class="sk-branch" viewBox="0 0 210 94" aria-hidden="true">
+                <defs><g id="skFl">
+                  <circle cx="0" cy="-4.6" r="3.7"/><circle cx="4.4" cy="-1.4" r="3.7"/><circle cx="2.7" cy="3.7" r="3.7"/>
+                  <circle cx="-2.7" cy="3.7" r="3.7"/><circle cx="-4.4" cy="-1.4" r="3.7"/><circle r="1.7" fill="#ffe9a8"/>
+                </g></defs>
+                <path d="M210 8C170 12 138 26 110 24C90 22 74 30 54 46" fill="none" stroke="#6b4640" stroke-width="4" stroke-linecap="round"/>
+                <path d="M140 23C132 38 120 44 106 58" fill="none" stroke="#6b4640" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M176 14C172 4 166 0 158 -4" fill="none" stroke="#6b4640" stroke-width="2" stroke-linecap="round"/>
+                <g fill="#ffc2da">
+                  <use href="#skFl" x="180" y="13"/><use href="#skFl" transform="translate(150 20) scale(1.25)"/>
+                  <use href="#skFl" x="112" y="24"/><use href="#skFl" transform="translate(106 58) scale(1.15)"/>
+                  <use href="#skFl" transform="translate(56 45) scale(1.3)"/><use href="#skFl" transform="translate(126 40) scale(.8)"/>
+                  <use href="#skFl" transform="translate(82 31) scale(.9)"/><use href="#skFl" transform="translate(158 -4) scale(.85)"/>
+                </g>
+              </svg>
+              <div class="sk-petals"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="cx-inner">
+                <div class="cx-badge"><img id="skImg" src="" alt=""></div>
+                <div class="cx-info">
+                  <div class="cx-player"><span class="cx-dot"></span><span>G1itch</span></div>
+                  <div class="cx-rank"><span id="skTier">MASTER</span><span class="d" id="skDiv"></span></div>
+                  <div class="cx-rp">
+                    <span id="skRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="skDelta"></span>
+                    <span class="n" id="skNeeded"></span>
+                  </div>
+                  <div class="cx-bar"><div class="cx-fill" id="skBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-cell custom pop">
+        <span class="compare-label pop">Concept &mdash; <b>Comic Pop</b></span>
+        <div class="cx-scale" id="cmScale">
+          <div class="cx-shell comic" id="cmShell">
+            <div class="cx-frame">
+              <span class="cm-burst">GG!</span>
+              <div class="cx-inner">
+                <div class="cx-badge"><img id="cmImg" src="" alt=""></div>
+                <div class="cx-info">
+                  <div class="cx-player"><span class="cx-dot"></span><span>G1itch</span></div>
+                  <div class="cx-rank"><span id="cmTier">MASTER</span><span class="d" id="cmDiv"></span></div>
+                  <div class="cx-rp">
+                    <span id="cmRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="cmDelta"></span>
+                    <span class="n" id="cmNeeded"></span>
+                  </div>
+                  <div class="cx-bar"><div class="cx-fill" id="cmBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-cell custom foil">
+        <span class="compare-label foil">Concept &mdash; <b>Hologram</b></span>
+        <div class="cx-scale" id="hoScale">
+          <div class="cx-shell holo" id="hoShell">
+            <div class="cx-frame">
+              <div class="ho-sheen"></div>
+              <div class="cx-inner">
+                <div class="cx-badge"><img id="hoImg" src="" alt=""></div>
+                <div class="cx-info">
+                  <div class="cx-player"><span class="cx-dot"></span><span>G1itch</span></div>
+                  <div class="cx-rank"><span id="hoTier">MASTER</span><span class="d" id="hoDiv"></span></div>
+                  <div class="cx-rp">
+                    <span id="hoRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="hoDelta"></span>
+                    <span class="n" id="hoNeeded"></span>
+                  </div>
+                  <div class="cx-bar"><div class="cx-fill" id="hoBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-cell custom slime">
+        <span class="compare-label slime">Concept &mdash; <b>Toxic</b></span>
+        <div class="cx-scale" id="txScale">
+          <div class="cx-shell toxic" id="txShell">
+            <div class="cx-frame">
+              <div class="tx-bub"><i></i><i></i><i></i><i></i></div>
+              <svg class="tx-goo" viewBox="0 0 452 70" aria-hidden="true">
+                <defs><linearGradient id="txG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d4ff7a"/><stop offset=".5" stop-color="#9dff2e"/><stop offset="1" stop-color="#4fae0c"/>
+                </linearGradient></defs>
+                <ellipse class="tx-drop" cx="316" cy="46" rx="3.4" ry="4.8" fill="#9dff2e"/>
+                <path fill="url(#txG)" d="M0 0H452V10C440 10 438 16 430 16C420 16 420 34 410 34C400 34 402 14 390 14C370 14 360 10 340 12C326 13 328 46 316 46C304 46 308 14 292 13C260 11 240 10 214 12C204 13 206 26 198 26C190 26 192 13 180 12C150 10 130 10 110 13C98 15 100 54 88 54C76 54 80 14 66 13C46 11 30 16 22 16C12 16 10 10 0 10Z"/>
+                <path d="M8 4H444" stroke="#fff" stroke-opacity=".4" stroke-width="1.5" stroke-linecap="round"/>
+                <g fill="#fff" opacity=".75">
+                  <ellipse cx="85" cy="42" rx="1.5" ry="5"/><ellipse cx="313" cy="35" rx="1.4" ry="4.5"/>
+                  <ellipse cx="408" cy="25" rx="1.3" ry="3.6"/><ellipse cx="196" cy="19" rx="1.2" ry="2.8"/>
+                </g>
+              </svg>
+              <div class="cx-inner">
+                <div class="cx-badge"><img id="txImg" src="" alt=""></div>
+                <div class="cx-info">
+                  <div class="cx-player"><span class="cx-dot"></span><span>G1itch</span></div>
+                  <div class="cx-rank"><span id="txTier">MASTER</span><span class="d" id="txDiv"></span></div>
+                  <div class="cx-rp">
+                    <span id="txRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="txDelta"></span>
+                    <span class="n" id="txNeeded"></span>
+                  </div>
+                  <div class="cx-bar"><div class="cx-fill" id="txBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-cell custom crown">
+        <span class="compare-label crown">Concept &mdash; <b>Royal</b></span>
+        <div class="cx-scale" id="ryScale">
+          <div class="cx-shell royal" id="ryShell">
+            <div class="cx-frame">
+              <svg class="ry-art" viewBox="0 0 452 148" aria-hidden="true">
+                <defs>
+                  <filter id="ryMarble" x="0" y="0" width="100%" height="100%">
+                    <feTurbulence type="turbulence" baseFrequency=".009 .022" numOctaves="3" seed="11"/>
+                    <feColorMatrix values="0 0 0 0 .91  0 0 0 0 .78  0 0 0 0 .45  -15 0 0 0 1.5"/>
+                  </filter>
+                  <linearGradient id="ryGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff1c2"/><stop offset=".35" stop-color="#e8c26a"/><stop offset=".7" stop-color="#9a7428"/><stop offset="1" stop-color="#f5d98a"/>
+                  </linearGradient>
+                  <path id="ryDia" d="M0 -9L9 0L0 9L-9 0Z"/>
+                </defs>
+                <rect width="452" height="148" fill="#0c0c0f"/>
+                <rect width="452" height="148" filter="url(#ryMarble)" opacity=".42"/>
+                <rect x="2" y="2" width="448" height="144" fill="none" stroke="url(#ryGold)" stroke-width="3"/>
+                <rect x="9" y="9" width="434" height="130" fill="none" stroke="url(#ryGold)" stroke-width="1"/>
+                <g fill="url(#ryGold)" stroke="#0c0c0f" stroke-width="1.5">
+                  <use href="#ryDia" x="5" y="5"/><use href="#ryDia" x="447" y="5"/><use href="#ryDia" x="5" y="143"/><use href="#ryDia" x="447" y="143"/>
+                </g>
+                <path fill="url(#ryGold)" d="M40 26L44 12L52 21L58 8L64 21L72 12L76 26Z"/>
+                <rect x="40" y="27.5" width="36" height="3" fill="url(#ryGold)"/>
+              </svg>
+              <div class="ry-shine"></div>
+              <div class="cx-inner">
+                <div class="cx-badge"><img id="ryImg" src="" alt=""></div>
+                <div class="cx-info">
+                  <div class="cx-player"><span class="cx-dot"></span><span>G1itch</span></div>
+                  <div class="cx-rank"><span id="ryTier">MASTER</span><span class="d" id="ryDiv"></span></div>
+                  <div class="cx-rp">
+                    <span id="ryRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="ryDelta"></span>
+                    <span class="n" id="ryNeeded"></span>
+                  </div>
+                  <div class="cx-bar"><div class="cx-fill" id="ryBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-cell custom clear">
+        <span class="compare-label clear">Concept &mdash; <b>Clear</b></span>
+        <div class="cx-scale" id="glScale">
+          <div class="cx-shell glass" id="glShell">
+            <div class="cx-frame">
+              <div class="cx-inner">
+                <div class="cx-badge"><img id="glImg" src="" alt=""></div>
+                <div class="cx-info">
+                  <div class="cx-player"><span class="cx-dot"></span><span>G1itch</span></div>
+                  <div class="cx-rank"><span id="glTier">MASTER</span><span class="d" id="glDiv"></span></div>
+                  <div class="cx-rp">
+                    <span id="glRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="glDelta"></span>
+                    <span class="n" id="glNeeded"></span>
+                  </div>
+                  <div class="cx-bar"><div class="cx-fill" id="glBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="compare-cell yours">
         <span class="compare-label">Custom build — <b>yours</b></span>
         <div class="yours-body">
           <p>
-            Seven looks, one live rank underneath. They're concepts to start from, or
+            Thirteen looks, one live rank underneath. They're concepts to start from, or
             point at something you love and I'll build in that spirit.
             Send your colours, logo and cam frame and the next one wears your brand.
           </p>
@@ -3218,7 +3590,7 @@ function fit() {
   scaleTo($("fScale"), $("fShell"), 512, 414);   // the cam frame is a bigger canvas
   scaleTo($("hScale"), $("hShell"), 512, 414);
   scaleTo($("nScale"), $("nShell"));
-  ["q", "x", "y", "z"].forEach(k => scaleTo($(k + "Scale"), $(k + "Shell")));
+  ["q", "x", "y", "z", "sk", "cm", "ho", "tx", "ry", "gl"].forEach(k => scaleTo($(k + "Scale"), $(k + "Shell")));
 }
 
 /* Render at native 500x180 and scale to the room available, so both widgets
@@ -3305,7 +3677,7 @@ function paint(gain) {
   }
 
   /* the two cam frames' rank panels, and the two concept builds */
-  ["f", "h", "n", "q", "x", "y", "z"].forEach(k => {
+  ["f", "h", "n", "q", "x", "y", "z", "sk", "cm", "ho", "tx", "ry", "gl"].forEach(k => {
     if (!$(k + "Tier")) return;
     $(k + "Tier").textContent = $("wTier").textContent;
     $(k + "Div").textContent  = $("wDiv").textContent;
@@ -3330,7 +3702,8 @@ function paint(gain) {
       { el: $("qDelta"),  cls: "on" },
       { el: $("xDelta"),  cls: "on" },
       { el: $("yDelta"),  cls: "on" },
-      { el: $("zDelta"),  cls: "on" }
+      { el: $("zDelta"),  cls: "on" },
+      ...["sk", "cm", "ho", "tx", "ry", "gl"].map(k => ({ el: $(k + "Delta"), cls: "on" }))
     ];
 
     /* the HUD mock-up: each match adds to the counters, then a new match starts */
