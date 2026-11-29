@@ -235,6 +235,19 @@ h1, h2, h3 {
 
 .overlay-scale { position: relative; width: 100%; overflow: hidden; }
 
+/* the two shapes the rank overlay ships with, switchable on the demo */
+.shape-pick { display: flex; justify-content: center; gap: 0; margin-top: 14px; }
+.shape-pick button {
+  font: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase;
+  padding: 7px 14px; cursor: pointer;
+  color: var(--text-3); background: transparent; border: 1px solid var(--line);
+}
+.shape-pick button + button { border-left: 0; }
+.shape-pick button.on { color: #fff; background: var(--accent); border-color: var(--accent); }
+.overlay-shell.solid .frame, .overlay-shell.solid .widget { clip-path: none; }
+.overlay-shell.solid .widget { background: linear-gradient(140deg, rgba(10,12,15,.94), rgba(24,28,34,.94)); }
+.overlay-shell.solid .rail { top: 0; }
+
 .overlay-shell {
   /* the four accent vars are rewritten per tier by the script */
   --accent: #da292a;
@@ -1552,7 +1565,7 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
 }
 .cf-need b { color: var(--g1-c); font-size: 13px; }
 
-/* the second cam frame: the imcoty look on the same pop-out mechanics */
+/* the second cam frame: the Overgrown look on the same pop-out mechanics */
 .cf-shell.coty { --coty: #3ddc84; --coty-lt: #9dfbc8; --coty-dim: #1a8f56; }
 .cf-shell.coty .cf-cam {
   border: 3px solid var(--coty);
@@ -1603,6 +1616,180 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
 @media (prefers-reduced-motion: reduce) {
   .glitch::before, .glitch::after, .ticker-run, .hero::after { animation: none; }
 }
+
+/* ---------------- concept builds: one widget, re-skinned ----------------
+   Each concept sets a few colours and draws its own frame. The insides are
+   shared, so every concept shows the same live rank. */
+.cx-scale { position: relative; width: 100%; overflow: hidden; }
+.cx-shell {
+  width: 500px; height: 180px;
+  display: flex; align-items: center;
+  font-family: 'Saira Condensed', sans-serif;
+  transform-origin: top left;
+}
+.cx-frame { position: relative; width: 452px; height: 148px; margin-left: 24px; }
+.cx-inner {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 15px;
+  height: 100%; padding: 0 22px 0 16px;
+}
+.cx-badge { position: relative; width: 84px; height: 84px; flex-shrink: 0; display: grid; place-items: center; }
+.cx-badge img {
+  position: relative; z-index: 1;
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,.7));
+  animation: float 5s ease-in-out infinite;
+}
+.cx-info { flex: 1; min-width: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+.cx-player {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase;
+  color: var(--c-soft);
+}
+.cx-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); animation: blink 2s ease-in-out infinite; }
+.cx-rank {
+  font-family: var(--display);
+  font-size: 40px; font-weight: 600; line-height: .95; letter-spacing: 1px;
+  text-transform: uppercase; color: #fff;
+  display: flex; align-items: baseline; gap: 8px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 20px rgb(var(--c-rgb) / .7);
+}
+.cx-rank .d { color: var(--c2); font-size: 32px; }
+.cx-rp { display: flex; align-items: baseline; gap: 6px; margin-top: 3px; font-family: var(--display); font-size: 25px; color: #fff; }
+.cx-rp .u { font-family: var(--ui); font-size: 11px; font-weight: 600; letter-spacing: 1.6px; color: var(--c-soft); }
+.cx-rp .cdelta {
+  font-family: var(--ui); font-size: 11.5px; font-weight: 700; letter-spacing: .5px;
+  color: #fff; background: rgb(var(--c-rgb) / .2); border: 1px solid rgb(var(--c-rgb) / .5);
+  border-radius: 2px; padding: 0 5px; margin-left: 2px;
+  opacity: 0; transform: translateX(-4px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.cx-rp .cdelta.on { opacity: 1; transform: none; }
+.cx-rp .n {
+  margin-left: auto;
+  font-family: var(--ui); font-size: 12.5px; font-weight: 600; letter-spacing: 1.1px;
+  text-transform: uppercase; color: var(--c-soft); white-space: nowrap;
+}
+.cx-rp .n b { color: var(--c2); font-size: 14px; }
+.cx-bar { position: relative; height: 9px; margin-top: 10px; background: rgba(0,0,0,.5); overflow: hidden; }
+.cx-fill { height: 100%; width: 0%; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+
+/* Neon Drive: synthwave. Leaning frame, striped sun, horizon grid. */
+.cx-shell.synth { --c: #ff3dbb; --c2: #3df2ff; --c-rgb: 255 61 187; --c-soft: #d9a8ff; }
+.synth .cx-frame {
+  transform: skewX(-8deg);
+  background: linear-gradient(100deg, #ff3dbb, #8a4dff 50%, #3df2ff);
+  box-shadow: 0 0 18px rgba(255,61,187,.55), 0 0 30px rgba(61,242,255,.22);
+}
+.synth .cx-frame::before {
+  content: ''; position: absolute; inset: 2px;
+  background: linear-gradient(180deg, rgba(20,6,40,.94) 0 55%, rgba(52,10,74,.94));
+}
+.synth .cx-frame::after {
+  content: ''; position: absolute; inset: 2px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,61,187,.4) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(180deg, rgba(255,61,187,.4) 0 1px, transparent 1px 11px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 58%, #000);
+          mask-image: linear-gradient(180deg, transparent 58%, #000);
+}
+.synth .cx-inner { transform: skewX(8deg); }
+.synth .cx-badge::before {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  background: linear-gradient(180deg, #ffe45c, #ff7a3d 45%, #ff3dbb);
+  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 50%), repeating-linear-gradient(180deg, #000 0 6px, transparent 6px 10px);
+          mask-image: linear-gradient(180deg, #000 50%, transparent 50%), repeating-linear-gradient(180deg, #000 0 6px, transparent 6px 10px);
+  opacity: .85;
+  filter: drop-shadow(0 0 10px rgba(255,122,61,.6));
+}
+.synth .cx-rank { font-style: italic; }
+.synth .cx-bar { transform: skewX(-22deg); border: 1px solid rgba(61,242,255,.4); }
+.synth .cx-fill { background: linear-gradient(90deg, #8a4dff, #ff3dbb 60%, #ffe45c); box-shadow: 0 0 12px rgba(255,61,187,.9); }
+
+/* Frostbite: cut ice. Shard-shaped frame, icicles off the bottom edge. */
+.cx-shell.frost { --c: #8fdcff; --c2: #e8f8ff; --c-rgb: 143 220 255; --c-soft: #9fc4d9; }
+.frost .cx-frame { filter: drop-shadow(0 0 10px rgba(143,220,255,.55)); }
+.frost .cx-frame::before, .frost .cx-frame::after {
+  content: ''; position: absolute;
+  clip-path: polygon(0 14px, 22px 0, 60% 0, 63% 6px, 100% 6px, 100% calc(100% - 20px), calc(100% - 26px) 100%, 30% 100%, 27% calc(100% - 6px), 0 calc(100% - 6px));
+}
+.frost .cx-frame::before { inset: 0; background: linear-gradient(160deg, #e8f8ff, #8fdcff 40%, #3a7fa8); }
+.frost .cx-frame::after {
+  inset: 2px;
+  background:
+    linear-gradient(115deg, transparent 0 62%, rgba(232,248,255,.1) 62% 64%, transparent 64%),
+    linear-gradient(170deg, rgba(190,232,255,.28) 0, rgba(10,22,34,.94) 40%, rgba(8,16,26,.94));
+}
+.cx-ice {
+  position: absolute; left: 34%; right: 12%; top: calc(100% - 1px); height: 17px;
+  background: linear-gradient(180deg, #e8f8ff, #8fdcff);
+  clip-path: polygon(0 0, 100% 0, 97% 60%, 94% 0, 74% 0, 70% 85%, 66% 0, 52% 0, 50% 45%, 48% 0, 34% 0, 31% 100%, 28% 0, 14% 0, 12% 55%, 10% 0, 4% 0, 2% 80%);
+}
+.frost .cx-badge::after {
+  content: ''; position: absolute; inset: 6px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(143,220,255,.5) 0%, transparent 70%);
+  filter: blur(7px);
+  animation: breathe 3.6s ease-in-out infinite;
+}
+.frost .cx-bar { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.frost .cx-fill { background: linear-gradient(90deg, #3a7fa8, #8fdcff 70%, #fff); box-shadow: 0 0 12px rgba(143,220,255,.9); }
+
+.compare-label.pink { color: #ff9add; }
+.compare-label.pink b { color: #ffd6f1; }
+.compare-label.ice { color: #9fdcf7; }
+.compare-label.ice b { color: #e8f8ff; }
+.compare-cell.custom.pink {
+  border-color: #6b1f5a;
+  background: linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)), repeating-linear-gradient(115deg, #21162a 0 12px, #1a1221 12px 24px);
+}
+.compare-cell.custom.ice {
+  border-color: #1f5a6b;
+  background: linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)), repeating-linear-gradient(115deg, #16212a 0 12px, #121a21 12px 24px);
+}
+
+/* ---------------- HUD overlay demo: framed pieces of the game's HUD ---------------- */
+.hud-demo { display: flex; flex-wrap: wrap; gap: 34px 26px; margin: 34px 0 6px 8px; }
+.hd-tile {
+  position: relative;
+  border: 2px solid var(--accent);
+  background: linear-gradient(160deg, #26324a, #10151e 62%, #1d1422);
+  box-shadow: 0 0 12px rgba(218,41,42,.4);
+  padding: 9px 14px;
+  font-family: var(--display);
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.hd-tile::before {   /* left rail */
+  content: ''; position: absolute; left: -8px; top: -2px; bottom: -2px; width: 4px;
+  background: linear-gradient(180deg, var(--accent), rgba(218,41,42,.25));
+  box-shadow: 0 0 12px rgba(218,41,42,.7);
+}
+.hd-head {
+  position: absolute; left: -8px; top: -25px; height: 21px;
+  display: flex; align-items: center; gap: 7px;
+  padding: 1px 14px 0 9px;
+  background: linear-gradient(140deg, #0f1216, #1a1e24);
+  border-left: 4px solid var(--accent);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  font-family: var(--ui);
+  font-size: 11.5px; font-weight: 600; letter-spacing: 2.2px;
+  color: var(--text);
+}
+.hd-head i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: blink 2s ease-in-out infinite; }
+.hd-stats { display: flex; gap: 18px; align-items: baseline; font-size: 30px; color: #fff; }
+.hd-stats small { font-family: var(--ui); font-size: 11px; font-weight: 600; letter-spacing: 1.6px; color: #9aa3ad; margin-right: 6px; }
+.hd-stats b { font-weight: 500; display: inline-block; min-width: 1ch; }
+.hd-guns { display: flex; gap: 10px; }
+.hd-gun { padding: 6px 12px 4px; background: rgba(0,0,0,.45); border-bottom: 3px solid #4a525c; font-size: 22px; color: #9aa3ad; }
+.hd-gun.on { border-bottom-color: #ff9d2e; color: #fff; }
+.hd-gun small { display: block; margin-top: 3px; font-family: var(--ui); font-size: 11.5px; font-weight: 600; letter-spacing: 1.2px; color: #9aa3ad; }
+.hd-legend { display: flex; align-items: center; gap: 12px; }
+.hd-face { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #3a4660 0 34%, #1b2230 36%); border: 2px solid #b48cff; }
+.hd-legend .nm { font-size: 22px; color: #fff; }
+.hd-bars { display: grid; gap: 3px; margin-top: 5px; width: 190px; }
+.hd-bars span { height: 6px; background: repeating-linear-gradient(90deg, #b48cff 0 36px, transparent 36px 38.5px); }
+.hd-bars span + span { height: 8px; background: #f4f5f6; width: 88%; }
 
 /* roadmap grid */
 .grid {
@@ -1783,6 +1970,10 @@ footer a { color: var(--text-3); }
             </div>
           </div>
         </div>
+        <div class="shape-pick" role="group" aria-label="Panel shape">
+          <button type="button" class="on" data-shape="angled">Angled glass</button>
+          <button type="button" data-shape="solid">Solid rectangle</button>
+        </div>
         <p class="caption">Real overlay, real logic — running on fake RP so you can watch it climb.</p>
       </div>
     </div>
@@ -1880,7 +2071,7 @@ footer a { color: var(--text-3); }
       </div>
 
       <div class="cf-box green">
-        <span class="compare-label green">Pop-out cam frame — <b>imcoty build</b></span>
+        <span class="compare-label green">Pop-out cam frame — <b>Overgrown concept</b></span>
         <div class="cf-scale" id="hScale">
           <div class="cf-shell coty" id="hShell">
 
@@ -1928,8 +2119,8 @@ footer a { color: var(--text-3); }
               <svg class="coty-leaf a" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
               <svg class="coty-leaf b" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
               <svg class="coty-leaf c" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
-              <div class="cf-plate"><span class="coty-dot"></span><span>imcoty</span></div>
-              <span class="coty-mark">C</span>
+              <div class="cf-plate"><span class="coty-dot"></span><span>G1itch</span></div>
+              <span class="coty-mark">G</span>
             </div>
 
           </div>
@@ -1990,6 +2181,8 @@ footer a { color: var(--text-3); }
           <li><b>Re-themes to your tier.</b> Frame, glow, bar and highlights all shift from bronze through to predator.</li>
           <li><b>On Master it switches to RP-to-Predator</b>, tracking the live cutoff for your platform.</li>
           <li><b>Two-minute setup guide built in.</b> It tests your details, then builds you a ready-made file to point OBS at.</li>
+          <li><b>Two shapes.</b> The angled see-through glass you see here, or a solid
+              plain rectangle that reads over anything. You pick in the setup guide.</li>
           <li><b>Transparent background.</b> No green screen, no chroma key.</li>
           <li><b>PC, PlayStation and Xbox.</b></li>
         </ul>
@@ -2021,6 +2214,8 @@ footer a { color: var(--text-3); }
               it switches to the top-500 chase once divisions run out.</li>
           <li><b>Two-minute setup guide built in.</b> It tests your details, then builds
               you a ready-made file to point OBS at.</li>
+          <li><b>Two shapes.</b> Angled see-through glass, or a solid plain rectangle
+              that reads over anything. You pick in the setup guide.</li>
           <li><b>Transparent background.</b> No green screen, no chroma key.</li>
           <li><b>One account, every platform.</b> Rivals has no platform to pick — your
               name or player UID is all it needs.</li>
@@ -2033,6 +2228,59 @@ footer a { color: var(--text-3); }
         <p class="fine">
           Instant download. Use it on as many of your own machines as you like,
           on every stream and video you make.
+        </p>
+      </aside>
+    </div>
+
+    <div class="product">
+      <div>
+        <div class="game-tag">Apex Legends</div>
+        <h3>Apex HUD Overlay <span class="status soon">Coming soon</span></h3>
+        <div class="hud-demo" aria-hidden="true">
+          <div class="hd-tile">
+            <div class="hd-head"><i></i>Damage &middot; Kills &middot; Assists</div>
+            <div class="hd-stats">
+              <span><small>Kills</small><b id="hdK">4</b></span>
+              <span><small>Assists</small><b id="hdA">2</b></span>
+              <span><small>Damage</small><b id="hdD">1,284</b></span>
+            </div>
+          </div>
+          <div class="hd-tile">
+            <div class="hd-head"><i></i>Weapons</div>
+            <div class="hd-guns">
+              <div class="hd-gun on">R-301<small>28 / 168</small></div>
+              <div class="hd-gun">Peacekeeper<small>5 / 24</small></div>
+            </div>
+          </div>
+          <div class="hd-tile">
+            <div class="hd-head"><i></i>Legend</div>
+            <div class="hd-legend">
+              <div class="hd-face"></div>
+              <div><div class="nm">Wraith</div><div class="hd-bars"><span></span><span></span></div></div>
+            </div>
+          </div>
+        </div>
+        <ul class="feats">
+          <li><b>Pieces of the game's own HUD, each in its own frame.</b> Damage, kills and
+              assists. Your weapons and ammo. Your legend with health and shield. Squad,
+              tactical and ultimate, kill feed, minimap. Pick the ones you want.</li>
+          <li><b>Put them anywhere, at any size.</b> Blow the damage counter up next to your
+              cam, or keep your loadout on screen when your facecam covers the corner.</li>
+          <li><b>Live, to the frame.</b> OBS crops the real game picture into each frame, so
+              the numbers are whatever the game shows that instant. No API, no delay.</li>
+          <li><b>Typing, not eyeballing.</b> The setup guide gives you the crop, position and
+              size to enter in OBS for every piece, for your resolution.</li>
+          <li><b>Same look as the rank overlay</b>, in any colour, with or without labels.</li>
+          <li><b>No watermark. Transparent background.</b></li>
+        </ul>
+      </div>
+
+      <aside class="panel buy">
+        <div class="price">$9.99<small>one-time · yours forever</small></div>
+        <a class="btn ghost" href="mailto:support@g1itchoverlays.com?subject=Tell%20me%20when%20the%20HUD%20overlay%20is%20out">Tell me when it's out</a>
+        <p class="fine">
+          In final testing against the live game. The frames above are a mock-up
+          of what it puts on your stream.
         </p>
       </aside>
     </div>
@@ -2152,7 +2400,7 @@ footer a { color: var(--text-3); }
         </div>
       </div>
       <div class="compare-cell custom green">
-        <span class="compare-label green">Custom build — <b>imcoty</b></span>
+        <span class="compare-label green">Concept — <b>Overgrown</b></span>
         <div class="coty-scale" id="kScale">
           <div class="coty-shell" id="kShell">
             <div class="coty-frame">
@@ -2160,7 +2408,7 @@ footer a { color: var(--text-3); }
               <span class="coty-corner tr"></span>
               <span class="coty-corner bl"></span>
               <span class="coty-corner br"></span>
-              <span class="coty-mark">C</span>
+              <span class="coty-mark">G</span>
               <svg class="coty-leaf a" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
               <svg class="coty-leaf b" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
               <svg class="coty-leaf c" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
@@ -2168,7 +2416,7 @@ footer a { color: var(--text-3); }
               <div class="coty-inner">
                 <div class="coty-badge"><img id="kImg" src="" alt=""></div>
                 <div class="coty-info">
-                  <div class="coty-player"><span class="coty-dot"></span><span>imcoty</span></div>
+                  <div class="coty-player"><span class="coty-dot"></span><span>G1itch</span></div>
                   <div class="coty-rank"><span id="kTier">MASTER</span><span class="d" id="kDiv"></span></div>
                   <div class="coty-rp">
                     <span id="kRp">0</span><span class="u">RP</span>
@@ -2185,11 +2433,57 @@ footer a { color: var(--text-3); }
           </div>
         </div>
       </div>
+      <div class="compare-cell custom pink">
+        <span class="compare-label pink">Concept &mdash; <b>Neon Drive</b></span>
+        <div class="cx-scale" id="nScale">
+          <div class="cx-shell synth" id="nShell">
+            <div class="cx-frame">
+              <div class="cx-inner">
+                <div class="cx-badge"><img id="nImg" src="" alt=""></div>
+                <div class="cx-info">
+                  <div class="cx-player"><span class="cx-dot"></span><span>G1itch</span></div>
+                  <div class="cx-rank"><span id="nTier">MASTER</span><span class="d" id="nDiv"></span></div>
+                  <div class="cx-rp">
+                    <span id="nRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="nDelta"></span>
+                    <span class="n" id="nNeeded"></span>
+                  </div>
+                  <div class="cx-bar"><div class="cx-fill" id="nBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-cell custom ice">
+        <span class="compare-label ice">Concept &mdash; <b>Frostbite</b></span>
+        <div class="cx-scale" id="qScale">
+          <div class="cx-shell frost" id="qShell">
+            <div class="cx-frame">
+              <span class="cx-ice"></span>
+              <div class="cx-inner">
+                <div class="cx-badge"><img id="qImg" src="" alt=""></div>
+                <div class="cx-info">
+                  <div class="cx-player"><span class="cx-dot"></span><span>G1itch</span></div>
+                  <div class="cx-rank"><span id="qTier">MASTER</span><span class="d" id="qDiv"></span></div>
+                  <div class="cx-rp">
+                    <span id="qRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="qDelta"></span>
+                    <span class="n" id="qNeeded"></span>
+                  </div>
+                  <div class="cx-bar"><div class="cx-fill" id="qBar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="compare-cell yours">
         <span class="compare-label">Custom build — <b>yours</b></span>
         <div class="yours-body">
           <p>
-            Two builds, two completely different looks, one live rank underneath.
+            Four looks, one live rank underneath. They're concepts to start from, or
+            point at something you love and I'll build in that spirit.
             Send your colours, logo and cam frame and the next one wears your brand.
           </p>
           <a class="btn primary" href="https://buy.stripe.com/7sY8wQ9WucP59Gv0Dm6EU01">Order a custom frame</a>
@@ -2620,6 +2914,14 @@ const img    = $("wImg");
 img.addEventListener("error", () => { img.style.visibility = "hidden"; });
 img.addEventListener("load",  () => { img.style.visibility = "visible"; });
 
+/* the hero demo can be flipped between the overlay's two shapes */
+document.querySelectorAll(".shape-pick button").forEach(b => {
+  b.addEventListener("click", () => {
+    $("oShell").classList.toggle("solid", b.dataset.shape === "solid");
+    document.querySelectorAll(".shape-pick button").forEach(x => x.classList.toggle("on", x === b));
+  });
+});
+
 /* Render at native 500x180 and scale to whatever room the column has, so
    the demo is pixel-for-pixel the real overlay at any screen width. */
 function fit() {
@@ -2629,6 +2931,8 @@ function fit() {
   scaleTo($("kScale"), $("kShell"));
   scaleTo($("fScale"), $("fShell"), 512, 414);   // the cam frame is a bigger canvas
   scaleTo($("hScale"), $("hShell"), 512, 414);
+  scaleTo($("nScale"), $("nShell"));
+  scaleTo($("qScale"), $("qShell"));
 }
 
 /* Render at native 500x180 and scale to the room available, so both widgets
@@ -2702,7 +3006,7 @@ function paint(gain) {
     if ($("cImg").getAttribute("src") !== url) $("cImg").src = url;
   }
 
-  /* the imcoty build: same data again, plus its vine growing along the bar */
+  /* the Overgrown build: same data again, plus its vine growing along the bar */
   if ($("kVine") && !$("kVine").dataset.built) buildVine();
   if ($("kTier")) {
     $("kTier").textContent = $("wTier").textContent;
@@ -2714,8 +3018,8 @@ function paint(gain) {
     if ($("kImg").getAttribute("src") !== url) $("kImg").src = url;
   }
 
-  /* the two cam frames' rank panels */
-  ["f", "h"].forEach(k => {
+  /* the two cam frames' rank panels, and the two concept builds */
+  ["f", "h", "n", "q"].forEach(k => {
     if (!$(k + "Tier")) return;
     $(k + "Tier").textContent = $("wTier").textContent;
     $(k + "Div").textContent  = $("wDiv").textContent;
@@ -2735,8 +3039,22 @@ function paint(gain) {
       { el: $("cDelta"),  cls: "on" },
       { el: $("kDelta"),  cls: "on" },
       { el: $("fDelta"),  cls: "on" },
-      { el: $("hDelta"),  cls: "on" }
+      { el: $("hDelta"),  cls: "on" },
+      { el: $("nDelta"),  cls: "on" },
+      { el: $("qDelta"),  cls: "on" }
     ];
+
+    /* the HUD mock-up: each match adds to the counters, then a new match starts */
+    if ($("hdK")) {
+      const hud = paint._hud || (paint._hud = { k: 4, a: 2, d: 1284 });
+      if (hud.k > 16) { hud.k = 0; hud.a = 0; hud.d = 0; }
+      hud.k += 1 + Math.floor(Math.random() * 3);
+      hud.a += Math.floor(Math.random() * 2);
+      hud.d += 180 + Math.floor(Math.random() * 520);
+      $("hdK").textContent = hud.k;
+      $("hdA").textContent = hud.a;
+      $("hdD").textContent = hud.d.toLocaleString();
+    }
     chips.forEach(c => {
       if (!c.el) return;
       c.el.textContent = label;
