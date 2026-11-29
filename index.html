@@ -626,8 +626,8 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
 
 
 /* ---------------- custom-build example: a streamer's own look ----------------
-   Same overlay, wearing someone else's branding instead of ours: mint frame,
-   rounded corner brackets, the circular mark on the edge, plant accents. The
+   Same overlay, wearing a brand instead of the stock look — here our own G1itch
+   build: cyan/red colour split, signal tears, the G1 emblem on the edge. The
    frame colour deliberately does NOT re-theme by tier — on a custom build the
    streamer's brand colour is the point, so only the rank content changes.
    ------------------------------------------------------------------------- */
@@ -651,8 +651,8 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
   color: var(--text-3);
 }
 .compare-label b { color: var(--text); }
-.compare-label.green { color: #7ff0b3; }
-.compare-label.green b { color: #c7ffe0; }
+.compare-label.brand { color: #7fe9f5; }
+.compare-label.brand b { color: #d4fbff; }
 
 .compare-cell {
   position: relative;
@@ -664,10 +664,10 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
     repeating-linear-gradient(115deg, #1a2029 0 12px, #151a22 12px 24px);
 }
 .compare-cell.custom {
-  border-color: #1f6b45;
+  border-color: #1a5f6b;
   background:
     linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)),
-    repeating-linear-gradient(115deg, #16211b 0 12px, #121a15 12px 24px);
+    repeating-linear-gradient(115deg, #161d24 0 12px, #12171d 12px 24px);
 }
 .custom-buy {
   display: flex;
@@ -676,9 +676,9 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
   flex-wrap: wrap;
   margin-top: 24px;
   padding: 18px 22px;
-  border: 1px solid #1f6b45;
+  border: 1px solid #1a5f6b;
   border-radius: 4px;
-  background: linear-gradient(140deg, rgba(22,33,27,.9), rgba(18,26,21,.9));
+  background: linear-gradient(140deg, rgba(22,29,36,.9), rgba(18,23,29,.9));
 }
 .custom-price {
   font-family: var(--display);
@@ -693,7 +693,7 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
   font-size: 12px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: #8fd9b0;
+  color: #8fdfe9;
 }
 
 .compare-caption {
@@ -703,43 +703,13 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
   text-align: center;
 }
 
-.coty-demo {
-  position: relative;
-  margin-top: 26px;
-  padding: 30px 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background:
-    linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)),
-    repeating-linear-gradient(115deg, #16211b 0 12px, #121a15 12px 24px);
-}
-.coty-demo .tag {
-  position: absolute;
-  top: -10px;
-  left: 16px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: #7ff0b3;
-  background: var(--bg);
-  border: 1px solid #1f6b45;
-  border-radius: 2px;
-  padding: 2px 9px;
-}
-.coty-demo .caption {
-  margin-top: 16px;
-  font-size: 12.5px;
-  color: var(--text-4);
-  text-align: center;
-}
+.g1-scale { position: relative; width: 100%; overflow: hidden; }
 
-.coty-scale { position: relative; width: 100%; overflow: hidden; }
-
-.coty-shell {
-  --coty: #3ddc84;
-  --coty-lt: #9dfbc8;
-  --coty-dim: #1a8f56;
+.g1-shell {
+  --g1: #da292a;
+  --g1-lt: #ff6a5e;
+  --g1-c: #00e5ff;
+  --g1-m: #ff2340;
   width: 500px;
   height: 180px;
   display: flex;
@@ -748,239 +718,241 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
   transform-origin: top left;
 }
 
-.coty-frame {
+/* The frame's signature is the colour split: a cyan ghost to the left and a
+   red one to the right, drawn as hard drop-shadows so they follow the
+   chamfered outline. Every few seconds the whole thing tears sideways. */
+.g1-frame {
   position: relative;
-  width: 452px;
+  width: 446px;
   height: 148px;
-  margin-left: 24px;
-  border: 2px solid var(--coty);
-  border-radius: 20px;
-  background: linear-gradient(140deg, rgba(8,18,13,.72), rgba(12,26,18,.72));
-  box-shadow:
-    0 0 14px rgba(61,220,132,.55),
-    inset 0 0 22px rgba(61,220,132,.13);
+  margin-left: 22px;
+  filter:
+    drop-shadow(-3px 0 0 rgba(0,229,255,.75))
+    drop-shadow(3px 0 0 rgba(255,35,64,.75))
+    drop-shadow(0 0 12px rgba(218,41,42,.45));
+  animation: g1Shake 5.2s steps(1, end) infinite;
+}
+.g1-frame.burst { animation: g1Burst .55s steps(1, end); }
+@keyframes g1Shake {
+  0%, 90% { transform: none; }
+  91% { transform: translate(4px, 0) skewX(-2deg); }
+  93% { transform: translate(-4px, 0); }
+  95% { transform: translate(2px, 0) skewX(1.5deg); }
+  97%, 100% { transform: none; }
+}
+@keyframes g1Burst {
+  0%   { transform: translate(7px, 0) skewX(-4deg); filter: drop-shadow(-9px 0 0 rgba(0,229,255,.85)) drop-shadow(9px 0 0 rgba(255,35,64,.85)) brightness(1.5); }
+  20%  { transform: translate(-6px, 1px); }
+  40%  { transform: translate(5px, -1px) skewX(3deg); filter: drop-shadow(-6px 0 0 rgba(0,229,255,.85)) drop-shadow(6px 0 0 rgba(255,35,64,.85)) brightness(1.25); }
+  60%  { transform: translate(-3px, 0); }
+  80%  { transform: translate(2px, 0); }
+  100% { transform: none; }
 }
 
-/* the thick rounded L at each corner — the signature of this frame */
-.coty-corner {
+.g1-edge {
   position: absolute;
-  width: 46px; height: 34px;
-  border: 6px solid var(--coty);
-  border-radius: 20px;
-  filter: drop-shadow(0 0 5px rgba(61,220,132,.75));
+  inset: 0;
+  padding: 2px;
+  background: linear-gradient(115deg, #ff5a52, #da292a 45%, #7a1516);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
 }
-.coty-corner.tl { top: -6px; left: -6px;  border-right: 0; border-bottom: 0; border-radius: 20px 0 0 0; }
-.coty-corner.tr { top: -6px; right: -6px; border-left: 0;  border-bottom: 0; border-radius: 0 20px 0 0; }
-.coty-corner.bl { bottom: -6px; left: -6px;  border-right: 0; border-top: 0; border-radius: 0 0 0 20px; }
-.coty-corner.br { bottom: -6px; right: -6px; border-left: 0;  border-top: 0; border-radius: 0 0 20px 0; }
+.g1-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(140deg, rgba(20,24,30,.86), rgba(8,9,12,.86));
+  clip-path: polygon(17px 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%, 0 17px);
+  overflow: hidden;
+}
+/* red wash + scanlines */
+.g1-panel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(218,41,42,.2) 0%, transparent 58%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.045) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+/* a soft bar drifting down the panel, like a bad signal */
+.g1-panel::after {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 34px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.07), transparent);
+  animation: g1Scan 3.1s linear infinite;
+  pointer-events: none;
+}
+@keyframes g1Scan {
+  from { transform: translateY(-40px); }
+  to   { transform: translateY(160px); }
+}
 
-/* circular mark sitting on the right edge */
-.coty-mark {
+/* stray signal bars that blink in the corners */
+.g1-noise {
   position: absolute;
-  right: -25px; top: 50%;
+  height: 3px;
+  z-index: 2;
+  animation: g1Blip 2.3s steps(1, end) infinite;
+}
+.g1-noise.a { top: 14px;    right: 62px; width: 46px; background: var(--g1-c); }
+.g1-noise.b { top: 20px;    right: 84px; width: 22px; background: var(--g1-m); animation-delay: -.8s; }
+.g1-noise.c { bottom: 12px; left: 30px;  width: 54px; background: var(--g1-m); animation-delay: -1.5s; }
+@keyframes g1Blip {
+  0%, 70% { opacity: .8; }
+  72% { opacity: .1; }
+  76% { opacity: .8; }
+  82% { opacity: .25; }
+  84%, 100% { opacity: .8; }
+}
+
+/* the G1 emblem, riding the right edge */
+.g1-mark {
+  position: absolute;
+  right: -24px; top: 50%;
   transform: translateY(-50%);
   width: 50px; height: 50px;
-  border-radius: 50%;
-  background: #0a1710;
-  border: 3px solid var(--coty);
-  box-shadow: 0 0 16px rgba(61,220,132,.6);
-  display: grid;
-  place-items: center;
-  font-family: var(--display);
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--coty);
-  text-shadow: 0 0 10px rgba(61,220,132,.9);
   z-index: 3;
+  filter: drop-shadow(0 0 8px rgba(218,41,42,.6));
 }
+.g1-mark svg { display: block; width: 100%; height: 100%; }
 
-.coty-leaf {
-  position: absolute;
-  fill: var(--coty);
-  opacity: .85;
-  filter: drop-shadow(0 0 4px rgba(61,220,132,.6));
-  pointer-events: none;
-  z-index: 2;
-}
-.coty-leaf.a { width: 26px; bottom: -8px; left: 54px; transform: rotate(-14deg); }
-.coty-leaf.b { width: 20px; bottom: -6px; right: 62px; transform: rotate(22deg) scaleX(-1); }
-.coty-leaf.c { width: 17px; top: -7px;   right: 96px; transform: rotate(-160deg); }
-
-.coty-inner {
+.g1-inner {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
   gap: 15px;
   height: 100%;
-  padding: 0 22px 0 16px;
+  padding: 0 34px 0 16px;
 }
 
-.coty-badge {
+.g1-badge {
   position: relative;
   width: 84px; height: 84px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
 }
-.coty-badge::after {
+.g1-badge::after {
   content: '';
   position: absolute; inset: 6px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(61,220,132,.45) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(218,41,42,.5) 0%, transparent 70%);
   filter: blur(7px);
   animation: breathe 3.6s ease-in-out infinite;
 }
-.coty-badge img {
+.g1-badge img {
   position: relative;
   z-index: 1;
   width: 100%; height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 3px 8px rgba(0,0,0,.7));
+  filter: drop-shadow(-2px 0 0 rgba(0,229,255,.55)) drop-shadow(2px 0 0 rgba(255,35,64,.55)) drop-shadow(0 3px 8px rgba(0,0,0,.7));
   animation: float 5s ease-in-out infinite;
 }
 
-.coty-info { flex: 1; min-width: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
-.coty-player {
+.g1-info { flex: 1; min-width: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+.g1-player {
   display: flex; align-items: center; gap: 7px;
   font-size: 12px; font-weight: 600;
   letter-spacing: 2.4px;
-  color: #8fd9b0;
+  text-transform: uppercase;
+  color: #9aa3ad;
 }
-.coty-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--coty);
-  box-shadow: 0 0 8px var(--coty);
+.g1-dot {
+  width: 6px; height: 6px;
+  background: var(--g1-c);
+  box-shadow: 0 0 8px var(--g1-c);
   animation: blink 2s ease-in-out infinite;
 }
-.coty-rank {
+.g1-rank {
   font-family: var(--display);
   font-size: 40px;
   font-weight: 600;
   line-height: .95;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #eafff3;
-  text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 20px rgba(61,220,132,.6);
+  color: #f4f5f6;
+  text-shadow: -2px 0 rgba(0,229,255,.8), 2px 0 rgba(255,35,64,.8), 0 1px 3px rgba(0,0,0,.9);
   display: flex; align-items: baseline; gap: 8px;
+  animation: g1Text 5.2s steps(1, end) infinite;
 }
-.coty-rank .d { color: var(--coty); font-size: 32px; }
-.coty-rp {
+@keyframes g1Text {
+  0%, 90% { text-shadow: -2px 0 rgba(0,229,255,.8), 2px 0 rgba(255,35,64,.8), 0 1px 3px rgba(0,0,0,.9); }
+  91% { text-shadow: -7px 0 rgba(0,229,255,.9), 6px 0 rgba(255,35,64,.9), 0 1px 3px rgba(0,0,0,.9); }
+  93% { text-shadow: 4px 0 rgba(0,229,255,.9), -5px 0 rgba(255,35,64,.9), 0 1px 3px rgba(0,0,0,.9); }
+  95% { text-shadow: -4px 0 rgba(0,229,255,.9), 3px 0 rgba(255,35,64,.9), 0 1px 3px rgba(0,0,0,.9); }
+  97%, 100% { text-shadow: -2px 0 rgba(0,229,255,.8), 2px 0 rgba(255,35,64,.8), 0 1px 3px rgba(0,0,0,.9); }
+}
+.g1-rank .d { color: var(--g1-c); font-size: 32px; }
+.g1-rp {
   display: flex; align-items: baseline; gap: 6px;
   margin-top: 3px;
   font-family: var(--display);
   font-size: 25px;
-  color: #eafff3;
+  color: #f4f5f6;
 }
-.coty-rp .u {
+.g1-rp .u {
   font-family: var(--ui);
   font-size: 11px; font-weight: 600;
   letter-spacing: 1.6px;
-  color: #8fd9b0;
+  color: #9aa3ad;
 }
-.coty-rp .cdelta {
+.g1-rp .cdelta {
   font-family: var(--ui);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: .5px;
-  color: #b6ffd6;
-  background: rgba(61,220,132,.16);
-  border: 1px solid rgba(61,220,132,.4);
-  border-radius: 2px;
+  color: #b9f8ff;
+  background: rgba(0,229,255,.14);
+  border: 1px solid rgba(0,229,255,.4);
   padding: 0 5px;
   margin-left: 2px;
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity .4s ease, transform .4s ease;
 }
-.coty-rp .cdelta.on { opacity: 1; transform: none; }
-
-.coty-rp .n {
+.g1-rp .cdelta.on { opacity: 1; transform: none; }
+.g1-rp .n {
   margin-left: auto;
   font-family: var(--ui);
   font-size: 12.5px; font-weight: 600;
   letter-spacing: 1.1px;
   text-transform: uppercase;
-  color: #8fd9b0;
+  color: #9aa3ad;
   white-space: nowrap;
 }
-.coty-rp .n b { color: var(--coty); font-size: 14px; }
+.g1-rp .n b { color: var(--g1-c); font-size: 14px; }
 
-/* The bar grows like a plant: each sprout opens as the fill passes it, so the
-   vine creeps along the track as RP climbs.
-
-   Geometry, because the joins matter:
-   - .coty-sprout is a zero-size anchor pinned to the top or bottom EDGE of the
-     bar, so stems visibly emerge from the track rather than from inside it.
-   - Downward sprouts are the same shape flipped with scaleY(-1), so one set of
-     measurements serves both and nothing has to be mirrored by hand.
-   - .coty-arm carries the lean, so the whole stem-and-leaf tilts together.
-   - The leaf pivots about its stalk end (transform-origin near its base), not
-     its centre, so it stays attached to the stem tip at any angle.            */
-.coty-vine {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.coty-sprout {
-  position: absolute;
-  width: 0; height: 0;
-  transform-origin: 0 0;
-  opacity: 0;
-  transition: opacity .45s ease, transform .7s cubic-bezier(.34,1.35,.5,1);
-}
-.coty-sprout.up      { top: -1px; transform: scaleY(1)  scale(.12); }
-.coty-sprout.up.on   {            transform: scaleY(1)  scale(1); }
-.coty-sprout.down    { bottom: 1px; transform: scaleY(-1) scale(.12); }
-.coty-sprout.down.on {            transform: scaleY(-1) scale(1); }
-.coty-sprout.on { opacity: 1; }
-
-.coty-arm {
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 0; height: 0;
-  transform-origin: 0 100%;
-}
-.coty-stem {
-  position: absolute;
-  left: -1px; bottom: 0;
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(var(--coty-lt), var(--coty));
-  box-shadow: 0 0 5px rgba(61,220,132,.75);
-}
-.coty-leafy {
-  position: absolute;
-  left: 0;
-  fill: var(--coty);
-  filter: drop-shadow(0 0 3px rgba(61,220,132,.7));
-  transform-origin: 12% 92%;   /* the stalk end of the leaf path */
-}
-
-.coty-bar {
+/* the bar is a row of blocks; the leading block flickers like a cursor */
+.g1-bar {
   position: relative;
-  height: 8px;
-  margin-top: 15px;
-  border-radius: 5px;
-  background: rgba(0,0,0,.5);
-  border: 1px solid rgba(61,220,132,.28);
-}
-.coty-bar .coty-track {
-  position: absolute;
-  inset: 0;
-  border-radius: 5px;
+  height: 10px;
+  margin-top: 11px;
+  background: rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,.12);
   overflow: hidden;
 }
-.coty-fill {
+.g1-fill {
+  position: relative;
   height: 100%;
   width: 0%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--coty-dim), var(--coty) 60%, var(--coty-lt));
-  box-shadow: 0 0 12px rgba(61,220,132,.8);
+  background: linear-gradient(90deg, #7a1516, #da292a 60%, #ff6a5e);
+  box-shadow: 0 0 12px rgba(218,41,42,.8);
   transition: width 1.1s cubic-bezier(.2,.8,.2,1);
+}
+.g1-fill::after {
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: #f4f5f6;
+  box-shadow: -3px 0 0 rgba(0,229,255,.8), 3px 0 0 rgba(255,35,64,.8);
+  animation: blink 1s steps(2, end) infinite;
+}
+.g1-bar::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(0,0,0,.65) 10px 12px);
+  pointer-events: none;
 }
 
 /* roadmap grid */
@@ -1139,7 +1111,7 @@ footer a { color: var(--text-3); }
                 <div class="badge"><img id="wImg" src="" alt=""></div>
 
                 <div class="info">
-                  <div class="player"><span class="dot"></span><span>imcoty</span></div>
+                  <div class="player"><span class="dot"></span><span>G1itch</span></div>
                   <div class="rank-name">
                     <span id="wTier">GOLD</span><span class="div" id="wDiv">IV</span>
                   </div>
@@ -1235,8 +1207,8 @@ footer a { color: var(--text-3); }
         <div class="price">$7.99<small>one-time · yours forever</small></div>
         <a class="btn primary" href="https://buy.stripe.com/00w6oI0lU6qHcSHdq86EU02" id="buyRivalsBtn">Get the overlay</a>
         <p class="fine">
-          Sent to your email after purchase, usually within a few hours. Use it on
-          as many of your own machines as you like, on every stream and video you make.
+          Instant download. Use it on as many of your own machines as you like,
+          on every stream and video you make.
         </p>
       </aside>
     </div>
@@ -1296,7 +1268,7 @@ footer a { color: var(--text-3); }
                 <span class="corner bl"></span>
                 <div class="badge"><img id="s2Img" src="" alt=""></div>
                 <div class="info">
-                  <div class="player"><span class="dot"></span><span>imcoty</span></div>
+                  <div class="player"><span class="dot"></span><span>G1itch</span></div>
                   <div class="rank-name">
                     <span id="s2Tier">MASTER</span><span class="div" id="s2Div"></span>
                   </div>
@@ -1318,35 +1290,39 @@ footer a { color: var(--text-3); }
         </div>
       </div>
       <div class="compare-cell custom">
-        <span class="compare-label green">Custom build — <b>imcoty</b></span>
-        <div class="coty-scale" id="cScale">
-          <div class="coty-shell" id="cShell">
-            <div class="coty-frame">
-              <span class="coty-corner tl"></span>
-              <span class="coty-corner tr"></span>
-              <span class="coty-corner bl"></span>
-              <span class="coty-corner br"></span>
-              <span class="coty-mark">C</span>
-              <svg class="coty-leaf a" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
-              <svg class="coty-leaf b" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
-              <svg class="coty-leaf c" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
+        <span class="compare-label brand">Custom build — <b>G1itch</b></span>
+        <div class="g1-scale" id="cScale">
+          <div class="g1-shell" id="cShell">
+            <div class="g1-frame" id="cFrame">
+              <div class="g1-edge">
+                <div class="g1-panel">
+                  <span class="g1-noise a"></span>
+                  <span class="g1-noise b"></span>
+                  <span class="g1-noise c"></span>
 
-              <div class="coty-inner">
-                <div class="coty-badge"><img id="cImg" src="" alt=""></div>
-                <div class="coty-info">
-                  <div class="coty-player"><span class="coty-dot"></span><span>imcoty</span></div>
-                  <div class="coty-rank"><span id="cTier">MASTER</span><span class="d" id="cDiv"></span></div>
-                  <div class="coty-rp">
-                    <span id="cRp">0</span><span class="u">RP</span>
-                    <span class="cdelta" id="cDelta"></span>
-                    <span class="n" id="cNeeded"></span>
-                  </div>
-                  <div class="coty-bar">
-                    <div class="coty-track"><div class="coty-fill" id="cBar"></div></div>
-                    <div class="coty-vine" id="cVine"></div>
+                  <div class="g1-inner">
+                    <div class="g1-badge"><img id="cImg" src="" alt=""></div>
+                    <div class="g1-info">
+                      <div class="g1-player"><span class="g1-dot"></span><span>G1itch</span></div>
+                      <div class="g1-rank"><span id="cTier">MASTER</span><span class="d" id="cDiv"></span></div>
+                      <div class="g1-rp">
+                        <span id="cRp">0</span><span class="u">RP</span>
+                        <span class="cdelta" id="cDelta"></span>
+                        <span class="n" id="cNeeded"></span>
+                      </div>
+                      <div class="g1-bar"><div class="g1-fill" id="cBar"></div></div>
+                    </div>
                   </div>
                 </div>
               </div>
+              <span class="g1-mark" aria-hidden="true">
+                <svg viewBox="0 0 512 512">
+                  <path d="M76 28H484V436L436 484H28V76Z" fill="#0c0e12" stroke="#da292a" stroke-width="26"/>
+                  <path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#00e5ff" transform="translate(-16 0)"/>
+                  <path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#ff2340" transform="translate(16 0)"/>
+                  <path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#f4f5f6"/>
+                </svg>
+              </span>
             </div>
           </div>
         </div>
@@ -1846,15 +1822,12 @@ function paint(gain) {
     if ($("s2Img").getAttribute("src") !== url) $("s2Img").src = url;
   }
 
-  if ($("cVine") && !$("cVine").dataset.built) buildVine();
-
   if ($("cTier")) {
     $("cTier").textContent = $("wTier").textContent;
     $("cDiv").textContent  = $("wDiv").textContent;
     $("cRp").textContent   = rp.toLocaleString();
     $("cNeeded").innerHTML = $("wNeeded").innerHTML;
     $("cBar").style.width  = $("wBar").style.width;
-    growVine(parseFloat($("wBar").style.width) || 0);
     if ($("cImg").getAttribute("src") !== url) $("cImg").src = url;
   }
 
@@ -1880,82 +1853,16 @@ function paint(gain) {
       void w.offsetWidth;                 // restart the animation
       w.classList.add("flash");
     });
+
+    /* the custom build answers a gain with a signal tear instead of a flash */
+    const g1 = $("cFrame");
+    if (g1) {
+      g1.classList.remove("burst");
+      void g1.offsetWidth;
+      g1.classList.add("burst");
+      setTimeout(() => g1.classList.remove("burst"), 600);
+    }
   }
-}
-
-/* Build the vine once.
-
-   Sprouts grow from BOTH edges of the track, sized to the room each side
-   actually has. Measured in the built widget: roughly 14px above the bar
-   before the RP line, and roughly 28px below before the shell clips. Upward
-   sprouts are therefore small shoots and downward ones carry thelonger growth,
-   with a second leaf on the longer stems so the vine thickens as it extends. */
-function buildVine() {
-  const vine = $("cVine");
-  vine.dataset.built = "1";
-  const SPROUTS = [
-    { at:  4, up: false, stem:  8, leaf: 10, lean:  -8, tilt: -32 },
-    { at: 11, up: true,  stem:  3, leaf:  6, lean:   6, tilt: -30 },
-    { at: 19, up: false, stem: 13, leaf: 12, lean:   5, tilt: -22, leaf2:  9, tilt2: 40 },
-    { at: 27, up: true,  stem:  3, leaf:  6, lean:  -7, tilt: -36 },
-    { at: 34, up: false, stem:  9, leaf: 11, lean:  -9, tilt: -35 },
-    { at: 42, up: true,  stem:  4, leaf:  7, lean:   4, tilt: -26 },
-    { at: 50, up: false, stem: 14, leaf: 12, lean:   3, tilt: -19, leaf2:  9, tilt2: 42 },
-    { at: 58, up: true,  stem:  3, leaf:  6, lean:  -5, tilt: -33 },
-    { at: 66, up: false, stem: 10, leaf: 11, lean:   7, tilt: -24 },
-    { at: 74, up: true,  stem:  4, leaf:  7, lean:   7, tilt: -28 },
-    { at: 82, up: false, stem: 13, leaf: 12, lean:  -6, tilt: -20, leaf2:  9, tilt2: 41 },
-    { at: 90, up: true,  stem:  3, leaf:  6, lean:  -6, tilt: -34 },
-    { at: 96, up: false, stem:  8, leaf: 10, lean:   5, tilt: -30 }
-  ];
-
-  const LEAF_PATH = "M3 29C1 17 7 6 25 1c2 13-5 24-22 28z";
-
-  function makeLeaf(width, bottom, tilt) {
-    const leaf = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    leaf.setAttribute("viewBox", "0 0 28 30");
-    leaf.setAttribute("class", "coty-leafy");
-    leaf.style.width = width + "px";
-    leaf.style.height = Math.round(width * 30 / 28) + "px";
-    leaf.style.bottom = bottom + "px";
-    leaf.style.transform = "rotate(" + tilt + "deg)";
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", LEAF_PATH);
-    leaf.appendChild(path);
-    return leaf;
-  }
-
-  SPROUTS.forEach(sp => {
-    const el = document.createElement("span");
-    el.className = "coty-sprout " + (sp.up ? "up" : "down");
-    el.style.left = sp.at + "%";
-    el.dataset.at = sp.at;
-
-    const arm = document.createElement("span");
-    arm.className = "coty-arm";
-    arm.style.transform = "rotate(" + sp.lean + "deg)";
-
-    const stem = document.createElement("span");
-    stem.className = "coty-stem";
-    stem.style.height = sp.stem + "px";
-    arm.appendChild(stem);
-
-    arm.appendChild(makeLeaf(sp.leaf, sp.stem - 2, sp.tilt));
-    if (sp.leaf2) arm.appendChild(makeLeaf(sp.leaf2, Math.round(sp.stem * 0.45), sp.tilt2));
-
-    el.appendChild(arm);
-    vine.appendChild(el);
-  });
-}
-
-/* Open every sprout the fill has reached, close the ones it hasn't — so the
-   plant grows back down again when the demo loops. */
-function growVine(pct) {
-  const vine = $("cVine");
-  if (!vine) return;
-  [...vine.children].forEach(el => {
-    el.classList.toggle("on", pct >= Number(el.dataset.at));
-  });
 }
 
 /* One match's haul. Wide spread so the widget never ticks like a metronome. */
