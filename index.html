@@ -109,6 +109,7 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 .brand span { color: var(--accent); }
+.brand .brand-text { color: var(--text); }
 .nav nav { margin-left: auto; display: flex; gap: 22px; }
 .nav nav a {
   font-size: 14px;
@@ -955,6 +956,599 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
   pointer-events: none;
 }
 
+.coty-scale { position: relative; width: 100%; overflow: hidden; }
+
+.coty-shell {
+  --coty: #3ddc84;
+  --coty-lt: #9dfbc8;
+  --coty-dim: #1a8f56;
+  width: 500px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  font-family: 'Saira Condensed', sans-serif;
+  transform-origin: top left;
+}
+
+.coty-frame {
+  position: relative;
+  width: 452px;
+  height: 148px;
+  margin-left: 24px;
+  border: 2px solid var(--coty);
+  border-radius: 20px;
+  background: linear-gradient(140deg, rgba(8,18,13,.72), rgba(12,26,18,.72));
+  box-shadow:
+    0 0 14px rgba(61,220,132,.55),
+    inset 0 0 22px rgba(61,220,132,.13);
+}
+
+/* the thick rounded L at each corner — the signature of this frame */
+.coty-corner {
+  position: absolute;
+  width: 46px; height: 34px;
+  border: 6px solid var(--coty);
+  border-radius: 20px;
+  filter: drop-shadow(0 0 5px rgba(61,220,132,.75));
+}
+.coty-corner.tl { top: -6px; left: -6px;  border-right: 0; border-bottom: 0; border-radius: 20px 0 0 0; }
+.coty-corner.tr { top: -6px; right: -6px; border-left: 0;  border-bottom: 0; border-radius: 0 20px 0 0; }
+.coty-corner.bl { bottom: -6px; left: -6px;  border-right: 0; border-top: 0; border-radius: 0 0 0 20px; }
+.coty-corner.br { bottom: -6px; right: -6px; border-left: 0;  border-top: 0; border-radius: 0 0 20px 0; }
+
+/* circular mark sitting on the right edge */
+.coty-mark {
+  position: absolute;
+  right: -25px; top: 50%;
+  transform: translateY(-50%);
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: #0a1710;
+  border: 3px solid var(--coty);
+  box-shadow: 0 0 16px rgba(61,220,132,.6);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--coty);
+  text-shadow: 0 0 10px rgba(61,220,132,.9);
+  z-index: 3;
+}
+
+.coty-leaf {
+  position: absolute;
+  fill: var(--coty);
+  opacity: .85;
+  filter: drop-shadow(0 0 4px rgba(61,220,132,.6));
+  pointer-events: none;
+  z-index: 2;
+}
+.coty-leaf.a { width: 26px; bottom: -8px; left: 54px; transform: rotate(-14deg); }
+.coty-leaf.b { width: 20px; bottom: -6px; right: 62px; transform: rotate(22deg) scaleX(-1); }
+.coty-leaf.c { width: 17px; top: -7px;   right: 96px; transform: rotate(-160deg); }
+
+.coty-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 100%;
+  padding: 0 22px 0 16px;
+}
+
+.coty-badge {
+  position: relative;
+  width: 84px; height: 84px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.coty-badge::after {
+  content: '';
+  position: absolute; inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(61,220,132,.45) 0%, transparent 70%);
+  filter: blur(7px);
+  animation: breathe 3.6s ease-in-out infinite;
+}
+.coty-badge img {
+  position: relative;
+  z-index: 1;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,.7));
+  animation: float 5s ease-in-out infinite;
+}
+
+.coty-info { flex: 1; min-width: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+.coty-player {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 2.4px;
+  color: #8fd9b0;
+}
+.coty-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--coty);
+  box-shadow: 0 0 8px var(--coty);
+  animation: blink 2s ease-in-out infinite;
+}
+.coty-rank {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: .95;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #eafff3;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 20px rgba(61,220,132,.6);
+  display: flex; align-items: baseline; gap: 8px;
+}
+.coty-rank .d { color: var(--coty); font-size: 32px; }
+.coty-rp {
+  display: flex; align-items: baseline; gap: 6px;
+  margin-top: 3px;
+  font-family: var(--display);
+  font-size: 25px;
+  color: #eafff3;
+}
+.coty-rp .u {
+  font-family: var(--ui);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1.6px;
+  color: #8fd9b0;
+}
+.coty-rp .cdelta {
+  font-family: var(--ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: #b6ffd6;
+  background: rgba(61,220,132,.16);
+  border: 1px solid rgba(61,220,132,.4);
+  border-radius: 2px;
+  padding: 0 5px;
+  margin-left: 2px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.coty-rp .cdelta.on { opacity: 1; transform: none; }
+
+.coty-rp .n {
+  margin-left: auto;
+  font-family: var(--ui);
+  font-size: 12.5px; font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #8fd9b0;
+  white-space: nowrap;
+}
+.coty-rp .n b { color: var(--coty); font-size: 14px; }
+
+/* The bar grows like a plant: each sprout opens as the fill passes it, so the
+   vine creeps along the track as RP climbs.
+
+   Geometry, because the joins matter:
+   - .coty-sprout is a zero-size anchor pinned to the top or bottom EDGE of the
+     bar, so stems visibly emerge from the track rather than from inside it.
+   - Downward sprouts are the same shape flipped with scaleY(-1), so one set of
+     measurements serves both and nothing has to be mirrored by hand.
+   - .coty-arm carries the lean, so the whole stem-and-leaf tilts together.
+   - The leaf pivots about its stalk end (transform-origin near its base), not
+     its centre, so it stays attached to the stem tip at any angle.            */
+.coty-vine {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.coty-sprout {
+  position: absolute;
+  width: 0; height: 0;
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity .45s ease, transform .7s cubic-bezier(.34,1.35,.5,1);
+}
+.coty-sprout.up      { top: -1px; transform: scaleY(1)  scale(.12); }
+.coty-sprout.up.on   {            transform: scaleY(1)  scale(1); }
+.coty-sprout.down    { bottom: 1px; transform: scaleY(-1) scale(.12); }
+.coty-sprout.down.on {            transform: scaleY(-1) scale(1); }
+.coty-sprout.on { opacity: 1; }
+
+.coty-arm {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 0;
+  transform-origin: 0 100%;
+}
+.coty-stem {
+  position: absolute;
+  left: -1px; bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--coty-lt), var(--coty));
+  box-shadow: 0 0 5px rgba(61,220,132,.75);
+}
+.coty-leafy {
+  position: absolute;
+  left: 0;
+  fill: var(--coty);
+  filter: drop-shadow(0 0 3px rgba(61,220,132,.7));
+  transform-origin: 12% 92%;   /* the stalk end of the leaf path */
+}
+
+.coty-bar {
+  position: relative;
+  height: 8px;
+  margin-top: 15px;
+  border-radius: 5px;
+  background: rgba(0,0,0,.5);
+  border: 1px solid rgba(61,220,132,.28);
+}
+.coty-bar .coty-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.coty-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--coty-dim), var(--coty) 60%, var(--coty-lt));
+  box-shadow: 0 0 12px rgba(61,220,132,.8);
+  transition: width 1.1s cubic-bezier(.2,.8,.2,1);
+}
+
+.compare-label.green { color: #7ff0b3; }
+.compare-label.green b { color: #c7ffe0; }
+.compare-cell.custom.green {
+  border-color: #1f6b45;
+  background:
+    linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)),
+    repeating-linear-gradient(115deg, #16211b 0 12px, #121a15 12px 24px);
+}
+/* the empty slot: the reader's own build */
+.compare-cell.yours { border-style: dashed; align-self: stretch; display: flex; flex-direction: column; }
+.yours-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  min-height: 130px;
+  padding: 6px 4px;
+}
+.yours-body p { color: var(--text-2); font-size: 15px; max-width: 42ch; }
+/* ---------------- glitch dressing: brand, hero, ticker ---------------- */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-shadow: -1px 0 rgba(0,229,255,.7), 1px 0 rgba(255,35,64,.7); }
+.brand svg { width: 28px; height: 28px; display: block; filter: drop-shadow(0 0 6px rgba(218,41,42,.55)); }
+.brand:hover { animation: brandTwitch .35s steps(1, end); }
+@keyframes brandTwitch {
+  0%   { transform: translate(2px, 0) skewX(-6deg); text-shadow: -4px 0 rgba(0,229,255,.9), 4px 0 rgba(255,35,64,.9); }
+  35%  { transform: translate(-2px, 0); }
+  70%  { transform: translate(1px, 0) skewX(4deg); text-shadow: 3px 0 rgba(0,229,255,.9), -3px 0 rgba(255,35,64,.9); }
+  100% { transform: none; }
+}
+
+/* scanlines and a slow light bar behind the hero */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent, rgba(255,255,255,.035) 50%, transparent) 0 -200px / 100% 200px no-repeat,
+    repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 1px, transparent 1px 4px);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+          mask-image: linear-gradient(180deg, #000 55%, transparent);
+  animation: heroScan 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes heroScan {
+  from { background-position: 0 -200px, 0 0; }
+  to   { background-position: 0 900px, 0 0; }
+}
+/* HUD brackets in the hero corners */
+.hero .wrap::before, .hero .wrap::after {
+  content: "";
+  position: absolute;
+  width: 26px; height: 26px;
+  border: 2px solid rgba(218,41,42,.55);
+  pointer-events: none;
+}
+.hero .wrap::before { left: 22px;  top: -44px;    border-right: 0; border-bottom: 0; }
+.hero .wrap::after  { right: 22px; bottom: -32px; border-left: 0;  border-top: 0; }
+
+/* the headline wears the colour split, and tears every few seconds */
+.glitch {
+  position: relative;
+  text-shadow: -2px 0 rgba(0,229,255,.5), 2px 0 rgba(255,35,64,.5);
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  opacity: 0;
+  text-shadow: none;
+  pointer-events: none;
+}
+.glitch::before { color: #00e5ff; animation: glitchA 6.4s steps(1, end) infinite; }
+.glitch::after  { color: #ff2340; animation: glitchB 6.4s steps(1, end) infinite; }
+@keyframes glitchA {
+  0%, 87% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  88% { opacity: .95; transform: translate(-8px, 0); clip-path: inset(8% 0 64% 0); }
+  90% { opacity: .95; transform: translate(6px, 0);  clip-path: inset(52% 0 22% 0); }
+  92% { opacity: .95; transform: translate(-5px, 0); clip-path: inset(30% 0 46% 0); }
+  94%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes glitchB {
+  0%, 87% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  88% { opacity: .95; transform: translate(8px, 0);  clip-path: inset(40% 0 34% 0); }
+  90% { opacity: .95; transform: translate(-7px, 0); clip-path: inset(12% 0 70% 0); }
+  92% { opacity: .95; transform: translate(5px, 0);  clip-path: inset(68% 0 8% 0); }
+  94%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+}
+
+/* running strip under the hero */
+.ticker {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-soft);
+  background: linear-gradient(90deg, rgba(218,41,42,.14), rgba(0,229,255,.06));
+}
+.ticker-run {
+  display: flex;
+  width: max-content;
+  animation: tickerRun 38s linear infinite;
+}
+.ticker-run span {
+  flex: 0 0 auto;
+  padding: 9px 0;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.ticker-run span::after { content: "//"; margin: 0 22px; color: var(--accent); }
+.ticker-run b { color: #7fe9f5; font-weight: 600; }
+@keyframes tickerRun { to { transform: translateX(-50%); } }
+
+/* ---------------- pop-out cam frame showcase ---------------- */
+.camshow {
+  display: grid;
+  grid-template-columns: minmax(0, 548px) 1fr;
+  gap: 44px;
+  align-items: center;
+  margin-top: 30px;
+}
+@media (max-width: 980px) { .camshow { grid-template-columns: 1fr; gap: 26px; } }
+.camshow .feats { margin-top: 0; }
+.camshow .btn-row { margin-top: 22px; }
+
+.cf-box {
+  position: relative;
+  padding: 18px 16px 14px;
+  border: 1px solid #1a5f6b;
+  border-radius: 4px;
+  background:
+    linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)),
+    repeating-linear-gradient(115deg, #161d24 0 12px, #12171d 12px 24px);
+}
+.cf-box .caption { margin-top: 10px; font-size: 12.5px; color: var(--text-4); text-align: center; }
+.cf-scale { position: relative; width: 100%; overflow: hidden; }
+.cf-shell {
+  --g1: #da292a;
+  --g1-lt: #ff6a5e;
+  --g1-c: #00e5ff;
+  --g1-m: #ff2340;
+  position: relative;
+  width: 512px;
+  height: 414px;
+  font-family: 'Saira Condensed', sans-serif;
+  transform-origin: top left;
+}
+
+/* the webcam window */
+.cf-cam {
+  position: absolute;
+  left: 16px; top: 104px;
+  width: 480px; height: 270px;
+  z-index: 2;
+  border: 3px solid var(--g1);
+  box-shadow:
+    -3px 0 0 rgba(0,229,255,.75),
+     3px 0 0 rgba(255,35,64,.75),
+     0 0 16px rgba(218,41,42,.5);
+  animation: g1Shake 5.2s steps(1, end) infinite;
+}
+.cf-cam.burst { animation: g1Burst .55s steps(1, end); }
+/* a stand-in webcam feed: a room, a monitor glow, someone in a headset */
+.cf-feed {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 90% at 8% 70%, rgba(0,229,255,.22), transparent 70%),
+    radial-gradient(50% 70% at 96% 20%, rgba(218,41,42,.28), transparent 70%),
+    linear-gradient(160deg, #26324a, #10151e 62%, #1d1422);
+}
+.cf-feed svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: cfBob 5.5s ease-in-out infinite; }
+@keyframes cfBob {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(3px, 2px) rotate(.6deg); }
+  65% { transform: translate(-4px, 1px) rotate(-.8deg); }
+}
+.cf-feed::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px);
+}
+.cf-feed::after {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0;
+  z-index: 1;
+  height: 60px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.06), transparent);
+  animation: cfScan 4.3s linear infinite;
+}
+@keyframes cfScan {
+  from { transform: translateY(-60px); }
+  to   { transform: translateY(270px); }
+}
+.cf-live {
+  position: absolute;
+  right: 12px; top: 10px;
+  z-index: 2;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 2px;
+  color: #f4f5f6;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9);
+}
+.cf-live::before {
+  content: '';
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ff2340;
+  box-shadow: 0 0 8px #ff2340;
+  animation: blink 1.4s ease-in-out infinite;
+}
+.cf-cam i {
+  position: absolute;
+  z-index: 3;
+  width: 24px; height: 24px;
+  border: 4px solid #f4f5f6;
+  filter: drop-shadow(-2px 0 0 rgba(0,229,255,.8)) drop-shadow(2px 0 0 rgba(255,35,64,.8));
+}
+.cf-cam i.tl { top: -9px;    left: -9px;  border-right: 0; border-bottom: 0; }
+.cf-cam i.tr { top: -9px;    right: -9px; border-left: 0;  border-bottom: 0; }
+.cf-cam i.bl { bottom: -9px; left: -9px;  border-right: 0; border-top: 0; }
+.cf-cam i.br { bottom: -9px; right: -9px; border-left: 0;  border-top: 0; }
+.cf-tear {
+  position: absolute; left: 0; right: 0;
+  z-index: 2;
+  opacity: 0;
+  animation: cfTear 5.2s steps(1, end) infinite;
+}
+.cf-tear.a { top: 28%; height: 7px; background: rgba(0,229,255,.4); }
+.cf-tear.b { top: 63%; height: 4px; background: rgba(255,35,64,.45); }
+@keyframes cfTear {
+  0%, 90% { opacity: 0; transform: none; }
+  91% { opacity: 1; transform: translate(10px, 0); }
+  93% { opacity: 1; transform: translate(-14px, 12px); }
+  95% { opacity: 1; transform: translate(6px, -9px); }
+  97%, 100% { opacity: 0; transform: none; }
+}
+.cf-plate {
+  position: absolute;
+  left: 16px; bottom: -16px;
+  z-index: 3;
+  height: 28px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 2px 14px 0 10px;
+  background: #0c0e12;
+  border: 2px solid var(--g1);
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #f4f5f6;
+  text-shadow: -1px 0 rgba(0,229,255,.8), 1px 0 rgba(255,35,64,.8);
+  box-shadow: -2px 0 0 rgba(0,229,255,.7), 2px 0 0 rgba(255,35,64,.7);
+}
+.cf-plate .g1-dot { margin-top: -2px; }
+.cf-mark {
+  position: absolute;
+  right: -15px; bottom: -17px;
+  z-index: 3;
+  width: 40px; height: 40px;
+  filter: drop-shadow(0 0 8px rgba(218,41,42,.6));
+}
+.cf-mark svg { display: block; width: 100%; height: 100%; }
+
+/* the rank panel: lives in a clipped strip above the frame and slides up
+   out of it, so it reads as coming out of the frame's top edge */
+.cf-pop-clip {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 106px;
+  overflow: hidden;
+  z-index: 1;
+}
+.cf-pop {
+  position: absolute;
+  left: 28px; right: 28px; bottom: 0;
+  height: 92px;
+  transform: translateY(112%);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  filter:
+    drop-shadow(-3px 0 0 rgba(0,229,255,.75))
+    drop-shadow(3px 0 0 rgba(255,35,64,.75))
+    drop-shadow(0 0 10px rgba(218,41,42,.45));
+}
+.cf-pop.out { transform: none; }
+.cf-pop.out .g1-panel { animation: cfPopIn .6s steps(1, end); }
+@keyframes cfPopIn {
+  0%   { transform: translate(8px, 0) skewX(-5deg); filter: brightness(1.7); }
+  25%  { transform: translate(-6px, 0); filter: brightness(1.2); }
+  50%  { transform: translate(4px, 0) skewX(3deg); }
+  75%  { transform: translate(-2px, 0); }
+  100% { transform: none; filter: none; }
+}
+.cf-pop .g1-edge {
+  padding: 2px 2px 0 2px;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
+}
+.cf-pop .g1-panel {
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%, 0 13px);
+}
+.cf-pop-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 7px 16px 7px 12px;
+}
+.cf-pop .g1-badge { width: 62px; height: 62px; }
+.cf-pop-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  overflow: hidden;
+}
+.cf-pop .g1-rank { font-size: 31px; gap: 6px; white-space: nowrap; }
+.cf-pop .g1-rank .d { font-size: 25px; }
+.cf-pop .g1-rp { margin-top: 0; font-size: 23px; white-space: nowrap; }
+.cf-pop .g1-bar { height: 8px; margin-top: 3px; }
+.cf-need {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #9aa3ad;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cf-need b { color: var(--g1-c); font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after, .ticker-run, .hero::after { animation: none; }
+}
+
 /* roadmap grid */
 .grid {
   display: grid;
@@ -1064,9 +1658,10 @@ footer a { color: var(--text-3); }
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">G1itch<span>Overlays</span></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M76 28H484V436L436 484H28V76Z" fill="#0c0e12" stroke="#da292a" stroke-width="26"/><path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#00e5ff" transform="translate(-16 0)"/><path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#ff2340" transform="translate(16 0)"/><path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#f4f5f6"/></svg><span class="brand-text">G1itch<span>Overlays</span></span></a>
     <nav>
       <a href="#overlays">Overlays</a>
+      <a href="#camframes">Cam frames</a>
       <a href="#custom">Custom</a>
       <a href="#next">Coming next</a>
       <a href="#safe">Ban risk</a>
@@ -1083,7 +1678,7 @@ footer a { color: var(--text-3); }
     <div class="hero-grid">
       <div>
         <div class="eyebrow">Apex Legends · Marvel Rivals · OBS</div>
-        <h1>Overlays that <em>react</em> to your game</h1>
+        <h1 class="glitch" data-text="Overlays that react to your game">Overlays that <em>react</em> to your game</h1>
         <p class="lede">
           Live rank and score on your stream, re-themed to your tier as you climb.
           Set up in two minutes, drop it into OBS, forget it exists.
@@ -1138,6 +1733,117 @@ footer a { color: var(--text-3); }
     </div>
   </div>
 </div>
+
+<!-- ======================= TICKER ======================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-run">
+    <span>Live rank overlays</span><span><b>Pop-out cam frames</b></span><span>No watermark</span><span>Custom builds in your colours</span><span>Instant download</span><span>No install, no ban risk</span>
+    <span>Live rank overlays</span><span><b>Pop-out cam frames</b></span><span>No watermark</span><span>Custom builds in your colours</span><span>Instant download</span><span>No install, no ban risk</span>
+  </div>
+</div>
+
+<!-- ======================= CAM FRAMES ======================= -->
+<section id="camframes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">New · made to order</div>
+      <h2>Cam frames that pop</h2>
+      <p>
+        A frame around your webcam that does something. Your rank panel slides out of
+        the top edge the moment your RP moves, shows the haul, then tucks itself back
+        into the frame — so your cam stays clean until there's news.
+      </p>
+    </div>
+
+    <div class="camshow">
+      <div class="cf-box">
+        <span class="compare-label brand">Pop-out cam frame — <b>G1itch build</b></span>
+        <div class="cf-scale" id="fScale">
+          <div class="cf-shell" id="fShell">
+
+            <div class="cf-pop-clip">
+              <div class="cf-pop" id="fPop">
+                <div class="g1-edge">
+                  <div class="g1-panel">
+                    <div class="cf-pop-inner">
+                      <div class="g1-badge"><img id="fImg" src="" alt=""></div>
+                      <div class="g1-info">
+                        <div class="cf-pop-top">
+                          <div class="g1-rank"><span id="fTier">MASTER</span><span class="d" id="fDiv"></span></div>
+                          <div class="g1-rp">
+                            <span id="fRp">0</span><span class="u">RP</span>
+                            <span class="cdelta" id="fDelta"></span>
+                          </div>
+                        </div>
+                        <div class="g1-bar"><div class="g1-fill" id="fBar"></div></div>
+                        <div class="cf-need" id="fNeeded"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cf-cam" id="fCam">
+              <div class="cf-feed">
+                <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                  <!-- chair -->
+                  <path d="M150 270V150c0-22 18-40 40-40h100c22 0 40 18 40 40v120z" fill="#0b0e13" opacity=".8"/>
+                  <!-- shoulders -->
+                  <path d="M104 270c8-58 60-84 136-84s128 26 136 84z" fill="#161c26"/>
+                  <path d="M104 270c8-58 60-84 136-84" fill="none" stroke="#00e5ff" stroke-opacity=".35" stroke-width="3"/>
+                  <path d="M376 270c-8-58-60-84-136-84" fill="none" stroke="#ff2340" stroke-opacity=".3" stroke-width="3"/>
+                  <!-- neck + head -->
+                  <rect x="220" y="160" width="40" height="34" fill="#1b2230"/>
+                  <ellipse cx="240" cy="122" rx="46" ry="54" fill="#1f2735"/>
+                  <!-- headset -->
+                  <path d="M190 124c0-38 22-62 50-62s50 24 50 62" fill="none" stroke="#0a0c10" stroke-width="10" stroke-linecap="round"/>
+                  <rect x="180" y="108" width="18" height="40" rx="7" fill="#0a0c10"/>
+                  <rect x="282" y="108" width="18" height="40" rx="7" fill="#0a0c10"/>
+                  <path d="M190 144c2 22 18 32 34 34" fill="none" stroke="#0a0c10" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="226" cy="178" r="5" fill="#da292a"/>
+                </svg>
+              </div>
+              <span class="cf-live">LIVE</span>
+              <span class="cf-tear a"></span><span class="cf-tear b"></span>
+              <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+              <div class="cf-plate"><span class="g1-dot"></span><span>G1itch</span></div>
+              <span class="cf-mark" aria-hidden="true">
+                <svg viewBox="0 0 512 512">
+                  <path d="M76 28H484V436L436 484H28V76Z" fill="#0c0e12" stroke="#da292a" stroke-width="26"/>
+                  <path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#00e5ff" transform="translate(-16 0)"/>
+                  <path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#ff2340" transform="translate(16 0)"/>
+                  <path d="M96 146H256V190H140V322H212V278H176V238H256V366H96ZM336 146H380V322H416V366H296V322H336V204H296V180Z" fill="#f4f5f6"/>
+                </svg>
+              </span>
+            </div>
+
+          </div>
+        </div>
+        <p class="caption">A stand-in webcam and fake RP. The panel pops each time a match pays out.</p>
+      </div>
+
+      <div>
+        <ul class="feats">
+          <li><b>Wraps your cam.</b> Border, corner brackets and a name plate around a
+              see-through window your webcam shows through. No green screen.</li>
+          <li><b>Rank on demand.</b> Tier, division, RP and progress slide out of the
+              frame when your RP changes, then hide again. Or keep it out all stream —
+              your call.</li>
+          <li><b>Your brand, not mine.</b> The one on this page is our own G1itch build.
+              Yours is made from your colours, your logo and your name.</li>
+          <li><b>One browser source.</b> Same single file as the rank overlay. The setup
+              guide gives you the exact size and where to sit your camera under it.</li>
+          <li><b>Apex Legends for now.</b> Rivals is next in line.</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn primary" href="#custom">Order a custom frame</a>
+          <a class="btn ghost" href="mailto:support@g1itchoverlays.com?subject=Pop-out%20cam%20frame&amp;body=Channel%20link%3A%0AGame%3A%0AMy%20colours%20%2F%20logo%3A%0AWebcam%20shape%20%2816%3A9%2C%204%3A3%2C%20square%29%3A%0A">Ask about a pop-out frame</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ======================= PRODUCT ======================= -->
 <section id="overlays">
@@ -1325,6 +2031,50 @@ footer a { color: var(--text-3); }
               </span>
             </div>
           </div>
+        </div>
+      </div>
+      <div class="compare-cell custom green">
+        <span class="compare-label green">Custom build — <b>imcoty</b></span>
+        <div class="coty-scale" id="kScale">
+          <div class="coty-shell" id="kShell">
+            <div class="coty-frame">
+              <span class="coty-corner tl"></span>
+              <span class="coty-corner tr"></span>
+              <span class="coty-corner bl"></span>
+              <span class="coty-corner br"></span>
+              <span class="coty-mark">C</span>
+              <svg class="coty-leaf a" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
+              <svg class="coty-leaf b" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
+              <svg class="coty-leaf c" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
+
+              <div class="coty-inner">
+                <div class="coty-badge"><img id="kImg" src="" alt=""></div>
+                <div class="coty-info">
+                  <div class="coty-player"><span class="coty-dot"></span><span>imcoty</span></div>
+                  <div class="coty-rank"><span id="kTier">MASTER</span><span class="d" id="kDiv"></span></div>
+                  <div class="coty-rp">
+                    <span id="kRp">0</span><span class="u">RP</span>
+                    <span class="cdelta" id="kDelta"></span>
+                    <span class="n" id="kNeeded"></span>
+                  </div>
+                  <div class="coty-bar">
+                    <div class="coty-track"><div class="coty-fill" id="kBar"></div></div>
+                    <div class="coty-vine" id="kVine"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-cell yours">
+        <span class="compare-label">Custom build — <b>yours</b></span>
+        <div class="yours-body">
+          <p>
+            Two builds, two completely different looks, one live rank underneath.
+            Send your colours, logo and cam frame and the next one wears your brand.
+          </p>
+          <a class="btn primary" href="https://buy.stripe.com/7sY8wQ9WucP59Gv0Dm6EU01">Order a custom frame</a>
         </div>
       </div>
     </div>
@@ -1758,15 +2508,17 @@ function fit() {
   scaleTo($("oScale"), shell);
   scaleTo($("s2Scale"), $("s2Shell"));
   scaleTo($("cScale"), $("cShell"));
+  scaleTo($("kScale"), $("kShell"));
+  scaleTo($("fScale"), $("fShell"), 512, 414);   // the cam frame is a bigger canvas
 }
 
 /* Render at native 500x180 and scale to the room available, so both widgets
    stay pixel-for-pixel the real overlay at any screen width. */
-function scaleTo(wrap, el) {
+function scaleTo(wrap, el, w = 500, h = 180) {
   if (!wrap || !el) return;
-  const s = Math.min(1, wrap.clientWidth / 500);
+  const s = Math.min(1, wrap.clientWidth / w);
   el.style.transform = "scale(" + s + ")";
-  wrap.style.height = Math.round(180 * s) + "px";
+  wrap.style.height = Math.round(h * s) + "px";
 }
 
 function paint(gain) {
@@ -1831,6 +2583,28 @@ function paint(gain) {
     if ($("cImg").getAttribute("src") !== url) $("cImg").src = url;
   }
 
+  /* the imcoty build: same data again, plus its vine growing along the bar */
+  if ($("kVine") && !$("kVine").dataset.built) buildVine();
+  if ($("kTier")) {
+    $("kTier").textContent = $("wTier").textContent;
+    $("kDiv").textContent  = $("wDiv").textContent;
+    $("kRp").textContent   = rp.toLocaleString();
+    $("kNeeded").innerHTML = $("wNeeded").innerHTML;
+    $("kBar").style.width  = $("wBar").style.width;
+    growVine(parseFloat($("wBar").style.width) || 0);
+    if ($("kImg").getAttribute("src") !== url) $("kImg").src = url;
+  }
+
+  /* the cam frame's rank panel */
+  if ($("fTier")) {
+    $("fTier").textContent = $("wTier").textContent;
+    $("fDiv").textContent  = $("wDiv").textContent;
+    $("fRp").textContent   = rp.toLocaleString();
+    $("fNeeded").innerHTML = $("wNeeded").innerHTML;
+    $("fBar").style.width  = $("wBar").style.width;
+    if ($("fImg").getAttribute("src") !== url) $("fImg").src = url;
+  }
+
   if (gain) {
     const label = "+" + gain.toLocaleString();
 
@@ -1838,7 +2612,9 @@ function paint(gain) {
     const chips = [
       { el: $("wDelta"),  cls: "on up" },
       { el: $("s2Delta"), cls: "on up" },
-      { el: $("cDelta"),  cls: "on" }
+      { el: $("cDelta"),  cls: "on" },
+      { el: $("kDelta"),  cls: "on" },
+      { el: $("fDelta"),  cls: "on" }
     ];
     chips.forEach(c => {
       if (!c.el) return;
@@ -1862,7 +2638,91 @@ function paint(gain) {
       g1.classList.add("burst");
       setTimeout(() => g1.classList.remove("burst"), 600);
     }
+
+    /* the cam frame's panel comes out for each gain, then tucks back in
+       before the next match lands */
+    const pop = $("fPop");
+    if (pop) {
+      pop.classList.add("out");
+      clearTimeout(pop._t);
+      pop._t = setTimeout(() => pop.classList.remove("out"), 2300);
+    }
   }
+}
+
+/* Build the vine once.
+
+   Sprouts grow from BOTH edges of the track, sized to the room each side
+   actually has. Measured in the built widget: roughly 14px above the bar
+   before the RP line, and roughly 28px below before the shell clips. Upward
+   sprouts are therefore small shoots and downward ones carry thelonger growth,
+   with a second leaf on the longer stems so the vine thickens as it extends. */
+function buildVine() {
+  const vine = $("kVine");
+  vine.dataset.built = "1";
+  const SPROUTS = [
+    { at:  4, up: false, stem:  8, leaf: 10, lean:  -8, tilt: -32 },
+    { at: 11, up: true,  stem:  3, leaf:  6, lean:   6, tilt: -30 },
+    { at: 19, up: false, stem: 13, leaf: 12, lean:   5, tilt: -22, leaf2:  9, tilt2: 40 },
+    { at: 27, up: true,  stem:  3, leaf:  6, lean:  -7, tilt: -36 },
+    { at: 34, up: false, stem:  9, leaf: 11, lean:  -9, tilt: -35 },
+    { at: 42, up: true,  stem:  4, leaf:  7, lean:   4, tilt: -26 },
+    { at: 50, up: false, stem: 14, leaf: 12, lean:   3, tilt: -19, leaf2:  9, tilt2: 42 },
+    { at: 58, up: true,  stem:  3, leaf:  6, lean:  -5, tilt: -33 },
+    { at: 66, up: false, stem: 10, leaf: 11, lean:   7, tilt: -24 },
+    { at: 74, up: true,  stem:  4, leaf:  7, lean:   7, tilt: -28 },
+    { at: 82, up: false, stem: 13, leaf: 12, lean:  -6, tilt: -20, leaf2:  9, tilt2: 41 },
+    { at: 90, up: true,  stem:  3, leaf:  6, lean:  -6, tilt: -34 },
+    { at: 96, up: false, stem:  8, leaf: 10, lean:   5, tilt: -30 }
+  ];
+
+  const LEAF_PATH = "M3 29C1 17 7 6 25 1c2 13-5 24-22 28z";
+
+  function makeLeaf(width, bottom, tilt) {
+    const leaf = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    leaf.setAttribute("viewBox", "0 0 28 30");
+    leaf.setAttribute("class", "coty-leafy");
+    leaf.style.width = width + "px";
+    leaf.style.height = Math.round(width * 30 / 28) + "px";
+    leaf.style.bottom = bottom + "px";
+    leaf.style.transform = "rotate(" + tilt + "deg)";
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", LEAF_PATH);
+    leaf.appendChild(path);
+    return leaf;
+  }
+
+  SPROUTS.forEach(sp => {
+    const el = document.createElement("span");
+    el.className = "coty-sprout " + (sp.up ? "up" : "down");
+    el.style.left = sp.at + "%";
+    el.dataset.at = sp.at;
+
+    const arm = document.createElement("span");
+    arm.className = "coty-arm";
+    arm.style.transform = "rotate(" + sp.lean + "deg)";
+
+    const stem = document.createElement("span");
+    stem.className = "coty-stem";
+    stem.style.height = sp.stem + "px";
+    arm.appendChild(stem);
+
+    arm.appendChild(makeLeaf(sp.leaf, sp.stem - 2, sp.tilt));
+    if (sp.leaf2) arm.appendChild(makeLeaf(sp.leaf2, Math.round(sp.stem * 0.45), sp.tilt2));
+
+    el.appendChild(arm);
+    vine.appendChild(el);
+  });
+}
+
+/* Open every sprout the fill has reached, close the ones it hasn't — so the
+   plant grows back down again when the demo loops. */
+function growVine(pct) {
+  const vine = $("kVine");
+  if (!vine) return;
+  [...vine.children].forEach(el => {
+    el.classList.toggle("on", pct >= Number(el.dataset.at));
+  });
 }
 
 /* One match's haul. Wide spread so the widget never ticks like a metronome. */
