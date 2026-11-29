@@ -40,11 +40,8 @@ Turn on **Enforce HTTPS** in Settings → Pages once the certificate is issued.
 - [x] Set the prices — $7.99 overlay, $15.99 custom frame
 - [x] Buy button wired to the Stripe payment link (Apex)
 - [x] Contact address — support@g1itchoverlays.com
-- [ ] **Rivals buy button** — `#buyRivalsBtn` in `index.html` is a disabled
-      "Coming soon" placeholder (marked `data-todo="stripe-link-pending"`) and
-      the listing's badge reads "Coming soon". Create a separate Stripe payment
-      link for the Rivals overlay, turn the placeholder back into a link, and
-      flip the badge to `status live` / "Out now". It is
+- [x] **Rivals buy button** — `#buyRivalsBtn` in `index.html` points at its own
+      Stripe payment link (product "Rivals Rank Overlay"). It is
       deliberately *not* pointed at the Apex link: that would check buyers out
       against the wrong product.
 
