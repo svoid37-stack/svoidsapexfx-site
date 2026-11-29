@@ -1323,16 +1323,23 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
 @keyframes tickerRun { to { transform: translateX(-50%); } }
 
 /* ---------------- pop-out cam frame showcase ---------------- */
-.camshow {
+.camshow { margin-top: 30px; }
+.cf-demos {
   display: grid;
-  grid-template-columns: minmax(0, 548px) 1fr;
-  gap: 44px;
-  align-items: center;
-  margin-top: 30px;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
 }
-@media (max-width: 980px) { .camshow { grid-template-columns: 1fr; gap: 26px; } }
-.camshow .feats { margin-top: 0; }
-.camshow .btn-row { margin-top: 22px; }
+@media (max-width: 980px) { .cf-demos { grid-template-columns: 1fr; } }
+.camshow .feats { margin-top: 26px; grid-template-columns: 1fr 1fr; gap: 12px 34px; }
+@media (max-width: 780px) { .camshow .feats { grid-template-columns: 1fr; } }
+.camshow .btn-row { margin-top: 14px; }
+.cf-box.green {
+  border-color: #1f6b45;
+  background:
+    linear-gradient(rgba(10,12,15,.5), rgba(10,12,15,.72)),
+    repeating-linear-gradient(115deg, #16211b 0 12px, #121a15 12px 24px);
+}
 
 .cf-box {
   position: relative;
@@ -1545,6 +1552,54 @@ section { padding: 74px 0; border-bottom: 1px solid var(--line-soft); }
 }
 .cf-need b { color: var(--g1-c); font-size: 13px; }
 
+/* the second cam frame: the imcoty look on the same pop-out mechanics */
+.cf-shell.coty { --coty: #3ddc84; --coty-lt: #9dfbc8; --coty-dim: #1a8f56; }
+.cf-shell.coty .cf-cam {
+  border: 3px solid var(--coty);
+  border-radius: 22px;
+  box-shadow: 0 0 16px rgba(61,220,132,.55);
+  animation: none;
+}
+.cf-shell.coty .cf-feed {
+  border-radius: 18px;
+  background:
+    radial-gradient(60% 90% at 8% 70%, rgba(61,220,132,.24), transparent 70%),
+    radial-gradient(50% 70% at 96% 20%, rgba(157,251,200,.14), transparent 70%),
+    linear-gradient(160deg, #1f3a2e, #0e1813 62%, #16241c);
+}
+.cf-shell.coty .coty-corner { z-index: 3; }
+.cf-shell.coty .coty-mark { top: auto; bottom: -22px; right: -14px; transform: none; }
+.cf-shell.coty .coty-leaf { z-index: 3; }
+.cf-shell.coty .coty-leaf.a { left: 196px; }
+.cf-shell.coty .coty-leaf.b { right: 78px; }
+.cf-shell.coty .cf-plate {
+  border-color: var(--coty);
+  border-radius: 14px;
+  background: #0a1710;
+  color: #eafff3;
+  text-shadow: 0 0 10px rgba(61,220,132,.6);
+  box-shadow: 0 0 10px rgba(61,220,132,.45);
+  text-transform: none;
+}
+.cf-shell.coty .cf-plate .coty-dot { margin-top: -2px; }
+.cf-shell.coty .cf-pop { filter: drop-shadow(0 0 8px rgba(61,220,132,.55)); transition-duration: .8s; }
+.kf-panel {
+  height: 100%;
+  border: 2px solid var(--coty);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(140deg, rgba(8,18,13,.95), rgba(12,26,18,.95));
+  box-shadow: inset 0 0 22px rgba(61,220,132,.13);
+}
+.kf-panel .coty-info { min-width: 0; }
+.kf-panel .coty-badge { width: 62px; height: 62px; }
+.kf-panel .coty-rank { font-size: 31px; gap: 6px; white-space: nowrap; }
+.kf-panel .coty-rank .d { font-size: 25px; }
+.kf-panel .coty-rp { margin-top: 0; font-size: 23px; white-space: nowrap; }
+.kf-panel .coty-bar { margin-top: 3px; }
+.kf-panel .cf-need { color: #8fd9b0; }
+.kf-panel .cf-need b { color: var(--coty); }
+
 @media (prefers-reduced-motion: reduce) {
   .glitch::before, .glitch::after, .ticker-run, .hero::after { animation: none; }
 }
@@ -1756,6 +1811,7 @@ footer a { color: var(--text-3); }
     </div>
 
     <div class="camshow">
+      <div class="cf-demos">
       <div class="cf-box">
         <span class="compare-label brand">Pop-out cam frame — <b>G1itch build</b></span>
         <div class="cf-scale" id="fScale">
@@ -1823,6 +1879,65 @@ footer a { color: var(--text-3); }
         <p class="caption">A stand-in webcam and fake RP. The panel pops each time a match pays out.</p>
       </div>
 
+      <div class="cf-box green">
+        <span class="compare-label green">Pop-out cam frame — <b>imcoty build</b></span>
+        <div class="cf-scale" id="hScale">
+          <div class="cf-shell coty" id="hShell">
+
+            <div class="cf-pop-clip">
+              <div class="cf-pop" id="hPop">
+                <div class="kf-panel">
+                  <div class="cf-pop-inner">
+                    <div class="coty-badge"><img id="hImg" src="" alt=""></div>
+                    <div class="coty-info">
+                      <div class="cf-pop-top">
+                        <div class="coty-rank"><span id="hTier">MASTER</span><span class="d" id="hDiv"></span></div>
+                        <div class="coty-rp">
+                          <span id="hRp">0</span><span class="u">RP</span>
+                          <span class="cdelta" id="hDelta"></span>
+                        </div>
+                      </div>
+                      <div class="coty-bar"><div class="coty-track"><div class="coty-fill" id="hBar"></div></div></div>
+                      <div class="cf-need" id="hNeeded"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cf-cam">
+              <div class="cf-feed">
+                <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                  <path d="M150 270V150c0-22 18-40 40-40h100c22 0 40 18 40 40v120z" fill="#0a110d" opacity=".8"/>
+                  <path d="M104 270c8-58 60-84 136-84s128 26 136 84z" fill="#15221b"/>
+                  <path d="M104 270c8-58 60-84 136-84s128 26 136 84" fill="none" stroke="#3ddc84" stroke-opacity=".35" stroke-width="3"/>
+                  <rect x="220" y="160" width="40" height="34" fill="#1a2a21"/>
+                  <ellipse cx="240" cy="122" rx="46" ry="54" fill="#1e3026"/>
+                  <path d="M190 124c0-38 22-62 50-62s50 24 50 62" fill="none" stroke="#08100c" stroke-width="10" stroke-linecap="round"/>
+                  <rect x="180" y="108" width="18" height="40" rx="7" fill="#08100c"/>
+                  <rect x="282" y="108" width="18" height="40" rx="7" fill="#08100c"/>
+                  <path d="M190 144c2 22 18 32 34 34" fill="none" stroke="#08100c" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="226" cy="178" r="5" fill="#3ddc84"/>
+                </svg>
+              </div>
+              <span class="cf-live">LIVE</span>
+              <span class="coty-corner tl"></span>
+              <span class="coty-corner tr"></span>
+              <span class="coty-corner bl"></span>
+              <span class="coty-corner br"></span>
+              <svg class="coty-leaf a" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
+              <svg class="coty-leaf b" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
+              <svg class="coty-leaf c" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 29C1 17 7 6 25 1c2 13-5 24-22 28z"/></svg>
+              <div class="cf-plate"><span class="coty-dot"></span><span>imcoty</span></div>
+              <span class="coty-mark">C</span>
+            </div>
+
+          </div>
+        </div>
+        <p class="caption">Same pop-out, a completely different brand. Yours would wear your own.</p>
+      </div>
+      </div>
+
       <div>
         <ul class="feats">
           <li><b>Wraps your cam.</b> Border, corner brackets and a name plate around a
@@ -1836,8 +1951,11 @@ footer a { color: var(--text-3); }
               guide gives you the exact size and where to sit your camera under it.</li>
           <li><b>Apex Legends for now.</b> Rivals is next in line.</li>
         </ul>
+        <div class="custom-buy">
+          <div class="custom-price">$15.99<small>one-time · same price as a custom frame · 1&ndash;3 business days</small></div>
+          <a class="btn primary" href="https://buy.stripe.com/7sY8wQ9WucP59Gv0Dm6EU01">Order a pop-out frame</a>
+        </div>
         <div class="btn-row">
-          <a class="btn primary" href="#custom">Order a custom frame</a>
           <a class="btn ghost" href="mailto:support@g1itchoverlays.com?subject=Pop-out%20cam%20frame&amp;body=Channel%20link%3A%0AGame%3A%0AMy%20colours%20%2F%20logo%3A%0AWebcam%20shape%20%2816%3A9%2C%204%3A3%2C%20square%29%3A%0A">Ask about a pop-out frame</a>
         </div>
       </div>
@@ -2095,7 +2213,7 @@ footer a { color: var(--text-3); }
     </div>
 
     <p class="fineprint">
-      <b>$15.99 covers one custom frame</b> built around branding you already have. Bigger
+      <b>$15.99 covers one custom frame or one pop-out cam frame</b> built around branding you already have. Bigger
       jobs — a full scene set, several scenes, animation — are quoted separately, so ask
       first and you'll have a price before anything starts.
     </p>
@@ -2510,6 +2628,7 @@ function fit() {
   scaleTo($("cScale"), $("cShell"));
   scaleTo($("kScale"), $("kShell"));
   scaleTo($("fScale"), $("fShell"), 512, 414);   // the cam frame is a bigger canvas
+  scaleTo($("hScale"), $("hShell"), 512, 414);
 }
 
 /* Render at native 500x180 and scale to the room available, so both widgets
@@ -2595,15 +2714,16 @@ function paint(gain) {
     if ($("kImg").getAttribute("src") !== url) $("kImg").src = url;
   }
 
-  /* the cam frame's rank panel */
-  if ($("fTier")) {
-    $("fTier").textContent = $("wTier").textContent;
-    $("fDiv").textContent  = $("wDiv").textContent;
-    $("fRp").textContent   = rp.toLocaleString();
-    $("fNeeded").innerHTML = $("wNeeded").innerHTML;
-    $("fBar").style.width  = $("wBar").style.width;
-    if ($("fImg").getAttribute("src") !== url) $("fImg").src = url;
-  }
+  /* the two cam frames' rank panels */
+  ["f", "h"].forEach(k => {
+    if (!$(k + "Tier")) return;
+    $(k + "Tier").textContent = $("wTier").textContent;
+    $(k + "Div").textContent  = $("wDiv").textContent;
+    $(k + "Rp").textContent   = rp.toLocaleString();
+    $(k + "Needed").innerHTML = $("wNeeded").innerHTML;
+    $(k + "Bar").style.width  = $("wBar").style.width;
+    if ($(k + "Img").getAttribute("src") !== url) $(k + "Img").src = url;
+  });
 
   if (gain) {
     const label = "+" + gain.toLocaleString();
@@ -2614,7 +2734,8 @@ function paint(gain) {
       { el: $("s2Delta"), cls: "on up" },
       { el: $("cDelta"),  cls: "on" },
       { el: $("kDelta"),  cls: "on" },
-      { el: $("fDelta"),  cls: "on" }
+      { el: $("fDelta"),  cls: "on" },
+      { el: $("hDelta"),  cls: "on" }
     ];
     chips.forEach(c => {
       if (!c.el) return;
@@ -2641,12 +2762,12 @@ function paint(gain) {
 
     /* the cam frame's panel comes out for each gain, then tucks back in
        before the next match lands */
-    const pop = $("fPop");
-    if (pop) {
+    [$("fPop"), $("hPop")].forEach(pop => {
+      if (!pop) return;
       pop.classList.add("out");
       clearTimeout(pop._t);
       pop._t = setTimeout(() => pop.classList.remove("out"), 2300);
-    }
+    });
   }
 }
 
